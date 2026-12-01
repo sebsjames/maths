@@ -187,8 +187,9 @@ namespace sm
                 this->dist.param (prms);
             }
             //! Return probability density function value, P(x)
-            T prob_density ([[maybe_unused]] const T x) const noexcept
+            T prob_density (const T x) const noexcept
             {
+                if (x < this->dist.a() || x > this->dist.b()) { return T{0}; }
                 return T{1} / (this->dist.b() - this->dist.a());
             }
         };
@@ -294,8 +295,9 @@ namespace sm
             }
             //! Return probability density function value, P(x), in floating point format
             template <typename F=float> requires std::is_floating_point_v<F>
-            F prob_density ([[maybe_unused]] const T x) const noexcept
+            F prob_density (const T x) const noexcept
             {
+                if (x < this->dist.a() || x > this->dist.b()) { return T{0}; }
                 return F{1} / (this->dist.b() - this->dist.a());
             }
         };
