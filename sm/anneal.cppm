@@ -13,19 +13,9 @@
  * Author: Seb James
  * Date: September 2021
  */
-module;
-
-#include <cstdint>
-#include <limits>
-#include <cmath>
-#include <vector>
-#include <string>
-#include <ios>
-#include <iostream>
-#include <stdexcept>
-
 export module sm.anneal;
 
+import std;
 import sm.vvec;
 import sm.vec;
 import sm.random;

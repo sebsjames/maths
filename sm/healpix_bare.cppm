@@ -22,16 +22,9 @@
  *  (http://adsabs.harvard.edu/abs/2005ApJ...622..759G)
  *
  *----------------------------------------------------------------------------*/
-
-module;
-
-#include <cmath>
-#include <cstdint>
-#include <cassert>
-#include <algorithm>
-
 export module sm.healpix_bare;
 
+import std;
 import sm.mathconst;
 
 // The healpix namespace contains code from the HEALPix C library, slightly modified.

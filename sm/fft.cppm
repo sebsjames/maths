@@ -10,17 +10,9 @@
  *
  * \date: 2026
  */
-
-module;
-
-#include <cstdint>
-#include <complex>
-#include <vector>
-#include <utility>
-#include <cmath>
-
 export module sm.fft;
 
+import std;
 import sm.mathconst;
 export import sm.vmat;
 

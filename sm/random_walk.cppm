@@ -16,17 +16,9 @@
  * \author Seb James
  * \date 2026
  */
-module;
-
-#include <cstdint>
-#include <memory>
-#include <cmath>
-#include <stdexcept>
-#include <iostream>
-#include <format>
-
 export module sm.random_walk;
 
+import std;
 import sm.spline;
 import sm.mathconst;
 import sm.random;

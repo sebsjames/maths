@@ -16,17 +16,10 @@ module;
 
 #include <stdlib.h> // qsort(), malloc() & free(). Seb hasn't altered the C-style memory allocation
                     // used when diagrams are generated
-#include <iostream> // one sanity message
-#include <limits>
-#include <cmath>
-#include <cassert>  // assert()
-#include <cstdint>  // uintptr_t etc
-#include <cstring>  // std::memset
-#include <bitset>
-#include <functional>
 
 export module sm.jcv;
 
+import std;
 export import sm.mathconst;
 export import sm.vec;
 import sm.geometry;

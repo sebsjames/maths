@@ -8,13 +8,9 @@
  *
  * Author: Seb James
  */
-module;
-
-#include <cstdint>
-#include <stdexcept>
-
 export module sm.algo.edgeconv_2d;
 
+import std;
 import sm.vec;
 import sm.vvec;
 

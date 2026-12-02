@@ -55,13 +55,9 @@
   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
   SOFTWARE.
 */
-module;
-
-#include <cstdint>
-#include <type_traits>
-#include <string_view>
-
 export module sm.crc32;
+
+import std;
 
 export namespace sm
 {

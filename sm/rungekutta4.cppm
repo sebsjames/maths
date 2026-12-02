@@ -16,14 +16,9 @@
  *
  * \author Alex Blenkinsop (with Claude Code then human sanity check from Seb)
  */
-
-module;
-
-#include <cstdint>
-#include <functional>
-
 export module sm.rungekutta4;
 
+import std;
 export import sm.vec;
 export import sm.vvec;
 

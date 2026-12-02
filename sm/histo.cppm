@@ -6,16 +6,9 @@
  *
  * A histogram class
  */
-module;
-
-#include <type_traits>
-#include <memory>
-#include <limits>
-#include <cmath>
-#include <stdexcept>
-
 export module sm.histo;
 
+import std;
 import sm.vec;
 import sm.vvec;
 import sm.interval;

@@ -8,14 +8,9 @@
  *
  * Author: Seb James
  */
-module;
-
-#include <cstdint>
-#include <stdexcept>
-#include <algorithm>
-
 export module sm.algo.onoff;
 
+import std;
 import sm.vvec;
 
 export namespace sm::algo

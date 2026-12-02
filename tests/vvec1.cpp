@@ -1,8 +1,4 @@
-#include <iostream>
-#include <cstdint>
-#include <array>
-#include <vector>
-
+import std;
 import sm.mathconst;
 import sm.vec;
 import sm.vvec;

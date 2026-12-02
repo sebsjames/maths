@@ -30,14 +30,9 @@
  * \author Seb James
  * \date July 2026
  */
-module;
-
-#include <cstdint>
-#include <functional>
-#include <cmath>
-
 export module sm.evenspacing;
 
+import std;
 export import sm.vec;
 export import sm.vvec;
 

@@ -11,15 +11,9 @@
  * \author: Seb James
  * \date: 2021/02
  */
-module;
-
-#include <cstdint>
-#include <string>
-#include <list>
-#include <cmath>
-
 export module sm.rect;
 
+import std;
 import sm.vec;
 import sm.bezcoord;
 

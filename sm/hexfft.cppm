@@ -16,21 +16,9 @@
  *
  * \date: September 2026
  */
-
-module;
-
-#include <memory>
-#include <cstdint>
-#include <complex>
-#include <vector>
-#include <utility>
-#include <stdexcept>
-#include <sstream>
-#include <cmath>
-#include <list>
-
 export module sm.hexfft;
 
+import std;
 export import sm.hexgrid;
 export import sm.vvec;
 import sm.vec;

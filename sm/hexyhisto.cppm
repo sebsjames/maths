@@ -6,12 +6,9 @@
  *
  * A histogram class for a 2D histogram on a hexgrid.
  */
-module;
-
-#include <cstdint>
-
 export module sm.hexyhisto;
 
+import std;
 import sm.vec;
 import sm.vvec;
 import sm.hexgrid;

@@ -5,21 +5,9 @@
  * \author Seb James
  * \date Sept. 2026
  */
-
-module;
-
-#include <cstdint>
-#include <vector>
-#include <list>
-#include <stdexcept>
-#include <cmath>
-#include <map>
-#include <set>
-#include <limits>
-#include <tuple>
-
 export module sm.algo.hexgrid;
 
+import std;
 import sm.hex;
 import sm.interval;
 

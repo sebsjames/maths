@@ -8,24 +8,9 @@
  *
  * Date: 2021/02
  */
-module;
-
-#include <cstdint>
-#include <set>
-#include <list>
-#include <string>
-#include <array>
-#include <stdexcept>
-#include <deque>
-#include <cmath>
-#include <iostream>
-#include <sstream>
-#include <vector>
-#include <stdexcept>
-#include <limits>
-
 export module sm.cartgrid;
 
+import std;
 export import sm.rect;
 
 // cartgrid contains carried over code (from hexgrid) which allows for the imposition of

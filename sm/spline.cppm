@@ -8,14 +8,9 @@
  *
  * \author Seb James
  */
-module;
-
-#include <cstdint>
-#include <iostream>
-#include <stdexcept>
-
 export module sm.spline;
 
+import std;
 import sm.constexpr_math; // constexpr math functions from Keith O'Hara
 export import sm.mathconst;
 export import sm.vec;

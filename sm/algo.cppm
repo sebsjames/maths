@@ -8,19 +8,9 @@
  *
  * \author Seb James
  */
-module;
-
-#include <type_traits>
-#include <cmath>
-#include <complex>
-#include <cstdint>
-#include <limits>
-#include <tuple>
-#include <vector>
-#include <memory>
-
 export module sm.algo;
 
+import std;
 import sm.constexpr_math; // constexpr math functions from Keith O'Hara
 import sm.random;
 export import sm.mathconst;
@@ -416,7 +406,7 @@ export namespace sm::algo
         std::int32_t best_inliers = -1;
         T best_m = T{0};
         T best_c = T{0};
-        std::vector<uint8_t> best_mask(n, 0);
+        std::vector<std::uint8_t> best_mask(n, 0);
 
         constexpr T eps = T{1e-9};
         for (std::int32_t it = 0; it < max_iterations; ++it) {

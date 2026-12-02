@@ -11,17 +11,9 @@
  * \author Seb James
  * \date 2026
  */
-module;
-
-#include <cstdint>
-#include <limits>
-#include <vector>
-#include <complex>
-#include <string>
-#include <format>
-
 export module sm.vmat;
 
+import std;
 export import sm.mathconst;
 export import sm.vvec;
 export import sm.vec;

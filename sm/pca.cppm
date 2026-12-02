@@ -6,15 +6,9 @@
  *
  * Principal component analysis
  */
-module;
-
-#include <iostream>
-#include <cstdint>
-#include <type_traits>
-#include <complex>
-
 export module sm.pca;
 
+import std;
 import sm.vvec;
 import sm.mat;
 
