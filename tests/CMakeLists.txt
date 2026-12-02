@@ -2,7 +2,8 @@
 
 # Compile a library with all modules
 add_library(sm STATIC)
-target_sources_modules(sm MODULES ${SM_ALL_MODULES})
+#target_sources_modules(sm MODULES ${SM_ALL_MODULES})
+target_sources_modules(sm MODULES ${SM_VEC_MODULES})
 set_target_properties(sm PROPERTIES CXX_MODULE_STD ON)
 
 # sm::interval
