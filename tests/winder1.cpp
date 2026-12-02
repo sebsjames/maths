@@ -1,8 +1,4 @@
-#include <iostream>
-#include <vector>
-#include <array>
-#include <list>
-
+import std;
 import sm.winder;
 import sm.vec;
 import sm.vvec;
