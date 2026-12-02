@@ -15,11 +15,9 @@
  * \author Seb James
  * \date May 2020
  */
-module;
-
-#include <type_traits>
-
 export module sm.trait_tests;
+
+import std;
 
 export namespace sm
 {

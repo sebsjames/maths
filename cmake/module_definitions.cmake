@@ -37,7 +37,7 @@ macro(setup_module_variables_for_maths base_directory)
     ${base_directory}/sm/trait_tests.cppm
   )
   list(REMOVE_DUPLICATES SM_TRAIT_TESTS_MODULES)
-  
+
   set(SM_INTERVAL_MODULES
     ${SM_CONSTEXPR_MATH_MODULES}
     ${SM_TRAIT_TESTS_MODULES}

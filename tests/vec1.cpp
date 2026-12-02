@@ -1,7 +1,4 @@
-#include <iostream>
-#include <set>
-#include <algorithm>
-#include <complex>
+import std;
 
 import sm.mathconst;
 import sm.vec;

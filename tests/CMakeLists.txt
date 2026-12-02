@@ -3,6 +3,7 @@
 # Compile a library with all modules
 add_library(sm STATIC)
 target_sources_modules(sm MODULES ${SM_ALL_MODULES})
+set_target_properties(sm PROPERTIES CXX_MODULE_STD ON)
 
 # sm::interval
 add_executable(interval_intersects_aabb interval_intersects_aabb.cpp)
@@ -60,6 +61,7 @@ add_test(randstring1 randstring1)
 
 # test sm::vec.
 add_executable(vec1 vec1.cpp)
+set_target_properties(sm PROPERTIES CXX_MODULE_STD ON)
 target_link_libraries(vec1 PRIVATE sm)
 add_test(vec1 vec1)
 

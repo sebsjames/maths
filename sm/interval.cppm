@@ -31,19 +31,9 @@
  * Author: Seb James
  * Date: June 2026
  */
-
-module;
-
-#include <cstdint>
-#include <ostream>
-#include <sstream>
-#include <limits>
-#include <complex>
-#include <span>
-#include <type_traits>
-
 export module sm.interval;
 
+import std;
 import sm.trait_tests;
 export import sm.constexpr_math;
 
