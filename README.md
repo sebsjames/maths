@@ -42,7 +42,7 @@ The namespace is just `sm` (I like short namespaces for frequently used types).
 Here's an example
 
 ```c++
-#include <iostream> // possibly import std; in the future.
+import std;
 import sm.mathconst;
 import sm.vec;
 import sm.quaternion;
@@ -93,10 +93,12 @@ The code depends *only* on the standard library.
 
 Minimum compilers: g++-15, clang++-18, Visual Studio 2022.
 Recommended compilers: g++-16, clang++-20.
-You will need cmake version 3.28.5 as a minimum.
+You will need cmake version 3.30 as a minimum.
 Ninja is required as a partner for cmake because GNU make does not yet support C++-20 modules.
 
-gcc 15 compiles (almost) all the unit tests in *this* repository, but its modules support is considered experimental, and so gcc 16 is recommended. If you wish to visualize with [mathplot](https://github.com/sebsjames/mathplot), you'll certainly need gcc 16 (or clang-20 and up) for that code.
+For import std support I'm not sure what the exact requirements are. GCC 15.3, 16.2 and 17 all work.
+
+gcc 15 compiles (almost) all the unit tests in *this* repository, but its modules support is considered experimental, and so gcc 16 is recommended. If you wish to visualize with [mathplot](https://github.com/sebsjames/mathplot), you'll need gcc 16 (or clang-20 and up) for that code.
 
 ### Installing Clang on Ubuntu 24
 
