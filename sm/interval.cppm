@@ -47,6 +47,8 @@ export module sm.interval;
 import sm.trait_tests;
 export import sm.constexpr_math;
 
+// Note: May need a workaround for operator visibility; see sections in vec.cppm, mat.cppm and polysolve.cppm
+
 export namespace sm
 {
     // Different values to use to initialize a interval object with

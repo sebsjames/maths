@@ -25,6 +25,7 @@ module;
 #include <algorithm>
 #include <functional>
 #include <cstddef>
+#include <complex>
 
 export module sm.vec;
 
@@ -35,6 +36,23 @@ export import sm.interval;
 
 namespace sm
 {
+
+    /*
+     * This is a workaround for an issue that shows up in GCC but not in Clang.
+     *
+     * vec<F> may have F = std::complex<T> (e.g. from sm::mat::eigenvector). Arithmetic on F in our
+     * templates is a dependent operator expression, so GCC (15, 16 and trunk) does not keep
+     * std::operator/ etc. from the global module fragment as reachable, and then fails to find them
+     * when the template is instantiated in a TU that imports this module but does not include
+     * <complex>. These (non-exported) using-declarations make the std operators visible from within
+     * namespace sm at template definition time.
+     */
+    using std::operator+;
+    using std::operator-;
+    using std::operator*;
+    using std::operator/;
+    using std::operator==;
+
     /*!
      * \brief N-D vector class
      *

@@ -24,6 +24,8 @@ export module sm.fft;
 import sm.mathconst;
 export import sm.vmat;
 
+// Note: May need a workaround for operator visibility; see sections in vec.cppm, mat.cppm and polysolve.cppm
+
 export namespace sm::fft
 {
     /*!

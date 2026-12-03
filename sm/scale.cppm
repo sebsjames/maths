@@ -57,6 +57,8 @@ import sm.trait_tests;
 export import sm.vvec;
 export import sm.interval;
 
+// Note: May need a workaround for operator visibility; see sections in vec.cppm, mat.cppm and polysolve.cppm
+
 export namespace sm
 {
     //! \brief A label for what kind of scaling transformation to make

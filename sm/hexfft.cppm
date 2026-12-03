@@ -39,6 +39,8 @@ import sm.mat;
 export import sm.vmat;
 import sm.fft;
 
+// Note: May need a workaround for operator visibility; see sections in vec.cppm, mat.cppm and polysolve.cppm
+
 namespace sm::hexfft::internal
 {
     //! 'Non standard transform 1' Fourier transform row by row, then decimate_cols.

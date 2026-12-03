@@ -18,6 +18,8 @@ export module sm.pca;
 import sm.vvec;
 import sm.mat;
 
+// Note: May need a workaround for operator visibility; see sections in vec.cppm, mat.cppm and polysolve.cppm
+
 export namespace sm::pca
 {
     enum class error_code : std::uint32_t
