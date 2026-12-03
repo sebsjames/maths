@@ -932,7 +932,7 @@ export namespace sm
 
         // Get eigenvector of a complex matrix, given a complex eigenvalue (placeholder)
         template<typename Fy=F> requires sm::is_complex<Fy>::value
-        sm::vvec<F> eigenvector ([[maybe_unused]] const F& lambda) const
+        sm::vvec<F> eigenvector (const F& /* lambda */) const
         {
             static_assert(false, "vmat<>::eigenvector for a complex matrix is not yet implemented");
         }

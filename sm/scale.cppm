@@ -831,7 +831,7 @@ export namespace sm
     // Scaling a vector of complex numbers is unsupported
     template<typename T, typename S>
     class scale_impl<3, T, S> : public scale_impl_base<T, S> {
-        void compute_scaling_linear ([[maybe_unused]] T input_min, [[maybe_unused]] T input_max) {
+        void compute_scaling_linear (T /* input_min */, T /* input_max */) {
             []<bool flag = false>() { static_assert(flag, "sm::scale does not support scaling vectors of complex numbers"); }();
         }
     };
@@ -839,7 +839,7 @@ export namespace sm
     // Scaling is unsupported if the input number_type is not a number type.
     template<typename T, typename S>
     class scale_impl<-1, T, S> : public scale_impl_base<T, S> {
-        void compute_scaling_linear ([[maybe_unused]] T input_min, [[maybe_unused]] T input_max) {
+        void compute_scaling_linear (T /* input_min */, T /* input_max */) {
             []<bool flag = false>() { static_assert(flag, "sm::scale does not support scaling non-number types"); }();
         }
     };
