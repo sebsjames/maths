@@ -52,6 +52,25 @@ export module sm.polysolve;
 import sm.mathconst;
 import sm.constexpr_math;
 
+/*
+ * This is a workaround for an issue that shows up in GCC but not in Clang.
+ *
+ * Templates in this module may do arithmetic on std::complex<T>. Such dependent operator
+ * expressions do not keep operators from the global module fragment (std::operator/ std::operator+,
+ * etc.) reachable in GCC (15, 16 and 17/master), so they are not found when the template is
+ * instantiated in a TU that imports this module but does not include <complex>. These
+ * (non-exported) using-declarations make the std operators visible from within namespace sm at
+ * template definition time.
+ */
+namespace sm
+{
+    using std::operator+;
+    using std::operator-;
+    using std::operator*;
+    using std::operator/;
+    using std::operator==;
+}
+
 export namespace sm::polysolve
 {
     /*

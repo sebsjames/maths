@@ -28,6 +28,24 @@ export import sm.vec;
 import sm.trait_tests;
 import sm.polysolve;
 
+/*
+ * This is a workaround for an issue that shows up in GCC but not in Clang.
+ *
+ * vmat<F> may have F = std::complex<T>. Arithmetic on complex values in our templates (e.g. a / b)
+ * is a dependent operator expression, so GCC (15, 16 and 17/master) does not keep reachable symbols
+ * for std::operator/ etc. It then fails to find them when the template is instantiated in a TU that
+ * imports this module but does not #include <complex>. These (non-exported) using-declarations make
+ * the std operators visible from within namespace sm at template definition time.
+ */
+namespace sm
+{
+    using std::operator+;
+    using std::operator-;
+    using std::operator*;
+    using std::operator/;
+    using std::operator==;
+}
+
 export namespace sm
 {
     // Forward declare class and stream operator
@@ -932,7 +950,7 @@ export namespace sm
 
         // Get eigenvector of a complex matrix, given a complex eigenvalue (placeholder)
         template<typename Fy=F> requires sm::is_complex<Fy>::value
-        sm::vvec<F> eigenvector ([[maybe_unused]] const F& lambda) const
+        sm::vvec<F> eigenvector (const F& /* lambda */) const
         {
             static_assert(false, "vmat<>::eigenvector for a complex matrix is not yet implemented");
         }

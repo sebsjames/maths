@@ -27,6 +27,8 @@ export import sm.mathconst;
 export import sm.interval;
 export import sm.vec;
 
+// Note: May need a workaround for operator visibility; see sections in vec.cppm, mat.cppm and polysolve.cppm
+
 export namespace sm::algo
 {
     // Find the significant base10 columns in a floating point number of type F Return a

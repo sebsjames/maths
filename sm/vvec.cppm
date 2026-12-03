@@ -72,6 +72,21 @@ export namespace sm
      */
     template <typename S, typename Al> std::ostream& operator<< (std::ostream&, const vvec<S, Al>&);
 
+    /*
+     * Enums used as vvec template/function options. These are accessed as vvec<S>::wrapdata etc.
+     * They are defined here at namespace scope, rather than inside vvec, as a workaround for GCC
+     * 15.2 (fixed in 15.3): a default template argument naming an enumerator of an enum nested in
+     * a class template (e.g. template <wrapdata w = wrapdata::none>) gives "conflicting default
+     * argument" errors when the same vvec<S> is instantiated in two modules that are both imported.
+     */
+    namespace vvec_enums
+    {
+        enum class wrapdata { none, wrap };
+        enum class resize_output { no, yes };
+        enum class centre_kernel { no, yes };
+        enum class endpoint { no, yes };
+    }
+
     template <typename S=float, typename Al=std::allocator<S>>
     struct vvec : public std::vector<S, Al>
     {
@@ -79,13 +94,13 @@ export namespace sm
         using std::vector<S, Al>::vector;
 
         //! Used in functions for which wrapping is important
-        enum class wrapdata { none, wrap };
+        using wrapdata = sm::vvec_enums::wrapdata;
         //! Should a function resize the output?
-        enum class resize_output { no, yes };
+        using resize_output = sm::vvec_enums::resize_output;
         //! Should a function treat a kernel as symmetric and centralize it?
-        enum class centre_kernel { no, yes };
+        using centre_kernel = sm::vvec_enums::centre_kernel;
         //! Should a function (linspace) respect the endpoint?
-        enum class endpoint { no, yes };
+        using endpoint = sm::vvec_enums::endpoint;
 
         //! \return the first component of the vector
         S x() const noexcept { return (*this)[0]; }

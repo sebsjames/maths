@@ -270,7 +270,7 @@ export namespace sm::jcv
             return 0;
         }
 
-        [[maybe_unused]] static int is_corner(int corner) { return corner != 0; }
+        // unused: static int is_corner(int corner) { return corner != 0; }
 
         static int corner_rotate_90 (int corner)
         {
