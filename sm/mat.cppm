@@ -23,6 +23,7 @@ module;
 #include <array>
 #include <vector>
 #include <complex>
+#include <compare>
 #include <string>
 #include <format>
 #include <iostream>
@@ -55,6 +56,9 @@ namespace sm
     using std::operator/;
     using std::operator==;
 }
+
+// This is another GCC workaround which allows sm::mat::str_arr() to be called in client code
+export namespace std { using std::strong_ordering; }
 
 export namespace sm
 {
