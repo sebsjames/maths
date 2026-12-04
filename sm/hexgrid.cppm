@@ -458,6 +458,9 @@ export namespace sm
             this->init();
         }
 
+        //! Explicit deconstructor
+        ~hexgrid() {}
+
         /*!
          * Initialise with the passed-in parameters; a hex to hex distance of @a d_ (centre to
          * centre) and approximate diameter of @a x_span_. Set z to @a z_ which may be useful as an

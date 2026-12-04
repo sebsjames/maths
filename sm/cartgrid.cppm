@@ -411,6 +411,12 @@ export namespace sm
             this->init2 (x1, y1, x2, y2);
         }
 
+        //! An explicit deconstructor avoids an issue in GCC 15.2 where ~cartgrid would be inlined
+        //! by the compiler. That would mean each program that imports cartgrid compiles its own
+        //! deconstructor. The deconstructor needs ~list, but in some cases that would not be
+        //! generated.
+        ~cartgrid() {}
+
         //! Initialisation common code
         void init (float d_, float v_, float x_span_, float y_span_, float z_ = 0.0f)
         {
