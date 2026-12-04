@@ -91,16 +91,15 @@ The code depends *only* on the standard library.
 
 ## Build requirements
 
-Minimum compilers: g++-15, clang++-18, Visual Studio 2022.
-Recommended compilers: g++-16, clang++-20.
-You will need cmake version 3.28.5 as a minimum.
-Ninja is required as a partner for cmake because GNU make does not yet support C++-20 modules.
+Minimum compilers: GCC 15.2, Clang 18, Visual Studio 2022.
+You will need CMake version 3.28.5 as a minimum.
+Ninja is required as a partner for CMake because GNU make does not yet support C++-20 modules.
 
-gcc 15 compiles (almost) all the unit tests in *this* repository, but its modules support is considered experimental, and so gcc 16 is recommended. If you wish to visualize with [mathplot](https://github.com/sebsjames/mathplot), you'll certainly need gcc 16 (or clang-20 and up) for that code.
+GCC 15 compiles (almost) all the unit tests in *this* repository, but its modules support is considered experimental, and so GCC 16 is recommended.
 
 ### Installing Clang on Ubuntu 24
 
-Clang-18, Clang-19 and Clang-20 are available in the default repositories:
+Clang 18, Clang 19 and Clang 20 are available in the default repositories:
 
 ```bash
 sudo apt install clang-18 clang-tools-18 # need both.
@@ -115,10 +114,8 @@ sudo add-apt-repository ppa:ubuntu-toolchain-r/test # provides recent gcc versio
 sudo apt install gcc-15 g++-15
 ```
 
-At time of writing, gcc-16 is just released. I have been compiling it
-from source. It may be ok to install from the ubuntu-toolchain repo,
-though right now, the version there is slightly behind the released
-gcc-16 and doesn't complete the build.
+At time of writing, up to date versions of GCC 16 have not yet made it into the packaged or ppa repositories.
+I have been compiling it from source.
 
 ### Building with Clang
 
@@ -127,8 +124,6 @@ mkdir build
 cd build
 # A cmake call something like (if you want to use clang and your default libc++/libstdc++):
 CC=clang-20 CXX=clang++-20 cmake .. -GNinja
-# Optionally add -DCMAKE_CXX_FLAGS="-stdlib=libc++" to compile with libc++ if it is not your default
-# possibly also: -DCMAKE_EXE_LINKER_FLAGS="-stdlib=libc++ -lc++abi"
 ninja
 ```
 
@@ -146,13 +141,14 @@ ninja
 ### Building with a from-source-compiled GCC
 
 If you're building with a from-source compiled version of gcc, then you have to take a little care to ensure that you get the right associated c++ runtime library rather than the possibly out-of-date one that's installed on your system.
-One way to do this is to ask the compiler to link libstdc++ statically. This seems to ensure that you get the exact libstdc++ that's associated with your compiler.
+The best way to do this is to specify an rpath so that the linker finds exactly the right library at runtime.
 I installed gcc 16 in /opt/gcc-16 so my build was:
 
 ```bash
 mkdir build
 cd build
-CC=/opt/gcc-16/bin/gcc CXX=/opt/gcc-16/bin/g++ cmake .. -GNinja -DCMAKE_CXX_FLAGS="-static-libstdc++"
+CC=/opt/gcc-16/bin/gcc CXX=/opt/gcc-16/bin/g++ cmake .. -GNinja \
+   -DCMAKE_EXE_LINKER_FLAGS="-Wl,-rpath,/opt/gcc-16/lib64"
 ninja
 ```
 
