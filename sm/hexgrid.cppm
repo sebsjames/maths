@@ -572,9 +572,9 @@ export namespace sm
             std::int32_t inc = rgpos[0] > 0 ? 1 : -1;
             for (std::int32_t ri = 0; ri != rgpos[0] && hi != this->hexen.cend(); ri += inc) {
                 if (inc > 0) {
-                    hi = hi->has_n0() ? hi->n0 : this->hexen.cend();
+                    if (hi->has_n0()) { hi = hi->n0; } else { hi = this->hexen.cend(); }
                 } else {
-                    hi = hi->has_n3() ? hi->n3 : this->hexen.cend();
+                    if (hi->has_n3()) { hi = hi->n3; } else { hi = this->hexen.cend(); }
                 }
             }
             // Did your initial step fail to find? If so, we'll need to do green, then red again.
@@ -587,9 +587,9 @@ export namespace sm
             inc = rgpos[1] > 0 ? 1 : -1;
             for (std::int32_t ri = 0; ri != rgpos[1] && hi != this->hexen.cend(); ri += inc) {
                 if (inc > 0) {
-                    hi = hi->has_n1() ? hi->n1 : this->hexen.cend();
+                    if (hi->has_n1()) { hi = hi->n1; } else { hi = this->hexen.cend(); }
                 } else {
-                    hi = hi->has_n4() ? hi->n4 : this->hexen.cend();
+                    if (hi->has_n4()) { hi = hi->n4; } else { hi = this->hexen.cend(); }
                 }
             }
 
@@ -597,9 +597,9 @@ export namespace sm
                 inc = rgpos[0] > 0 ? 1 : -1;
                 for (std::int32_t ri = 0; ri != rgpos[0] && hi != this->hexen.cend(); ri += inc) {
                     if (inc > 0) {
-                        hi = hi->has_n0() ? hi->n0 : this->hexen.cend();
+                        if (hi->has_n0()) { hi = hi->n0; } else { hi = this->hexen.cend(); }
                     } else {
-                        hi = hi->has_n3() ? hi->n3 : this->hexen.cend();
+                        if (hi->has_n3()) { hi = hi->n3; } else { hi = this->hexen.cend(); }
                     }
                 }
             }
