@@ -93,7 +93,7 @@ The code depends *only* on the standard library.
 
 Minimum compilers: GCC 15.2, Clang 18, Visual Studio 2022.
 You will need CMake version 3.28.5 as a minimum.
-Ninja is required as a partner for CMake because GNU make does not yet support C++-20 modules.
+Ninja or Visual Studio is required as a partner for CMake because C++-20 modules must be compiled in a strict order and the building of the dependency graph requires compatibility between CMake and the generator (see [cmake-cxxmodules](https://cmake.org/cmake/help/latest/manual/cmake-cxxmodules.7.html) documentation).
 
 GCC 15 compiles (almost) all the unit tests in *this* repository, but its modules support is considered experimental, and so GCC 16 is recommended.
 
