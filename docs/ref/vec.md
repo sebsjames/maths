@@ -324,6 +324,20 @@ v4.set_from ("1;2;3;4", ";");         // yields sm::vec<int, 4>{1,2,3,4}
 v4.set_from ("1sep2sep3sep4", "sep"); // yields sm::vec<int, 4>{1,2,3,4}
 ```
 
+`vec::set_from_str` allows you to set the content of a `vec` from a comma-separated string of values (these are always interpreted in base 10).
+You can optionally provide a separator string in the second argument (it defaults to a single comma).
+
+Note that `set_from_str` may throw an exception on bad input.
+
+```c++
+sm::vec<float, 3> v;
+v.set_from_str ("1,2,3");      // Valid input
+v.set_from_str ("1,,3");       // Valid input (empty field is accepted)
+v.set_from_str ("1.1,2.3,f");  // Invalid (throws) as "f" is not a numeric value.
+v.set_from_str ("1 2 3", " "); // Valid, space character is separator
+v.set_from_str ("1:2:3", ":"); // Valid, : character is separator
+```
+
 ### Numpy clones
 
 ```c++
