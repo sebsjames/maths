@@ -393,6 +393,7 @@ std::cout << fl1; // (2, 2)
 std::string str() const;
 std::string str_mat() const;
 std::string str_numpy() const;
+std::string str_comma_separated(const char sep) const;
 ```
 These functions output the array as a string in different formats. The _mat and _numpy versions generate text that can be pasted into a session of MATLAB/Octave or Python. Output looks like `(1,2,3)` (`str()`), `[1,2,3]` (`str_mat()`) or `np.array((1,2,3))` (`str_numpy()`). If you stream a `vec` then `str()` is used:
 ```c++
@@ -400,6 +401,12 @@ sm::vec<int, 3> v = {1,2,3}; // Make a vec called v
 std::cout << v;                 // Stream to stdout
 ```
 gives output `(1,2,3)`.
+
+`str_comma_separated` outputs the elements separated by the token in the argument:
+```c++
+std::cout v.str_comma_separated (':');
+```
+gives output `1:2:3`.
 
 ### Length, lengthen, shorten
 
