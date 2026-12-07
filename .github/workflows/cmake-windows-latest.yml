@@ -12,7 +12,7 @@ on:
 
 jobs:
   call-workflow-passing-data:
-    uses: sebsjames/maths/.github/workflows/cmake-windows-template.yml@main
+    uses: $/.github/workflows/cmake-windows-template.yml
     with:
       RUNNER_IMAGE: windows-latest
       BUILD_TYPE: Release
