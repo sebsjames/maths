@@ -281,7 +281,7 @@ export namespace sm
         // std::cout << "The interval of values in data was: " << r << std::endl;
         static constexpr sm::interval<T, infimum, supremum> search_initialized() noexcept
         {
-            sm::interval<T> si;
+            sm::interval<T, infimum, supremum> si;
             if constexpr (sm::number_type<T>::value == 2) { // interval is complex
                 si.min = { std::numeric_limits<typename T::value_type>::max(), std::numeric_limits<typename T::value_type>::max() };
                 si.max = { std::numeric_limits<typename T::value_type>::lowest(), std::numeric_limits<typename T::value_type>::lowest() };
