@@ -625,8 +625,9 @@ export namespace sm
             float rad_per_dist = sm::mathconst<float>::two_pi/(polar_span[0] + cg_polar.get_d());
 
             std::list<sm::rect>::iterator lastrect = this->rects.begin();
+            const std::int32_t ximax = static_cast<std::int32_t>(cg_polar.num());
 #pragma omp parallel for
-            for (std::uint32_t xi = 0; xi < cg_polar.num(); ++xi) { // for each output pixel which is an r/phi pair
+            for (std::int32_t xi = 0; xi < ximax; ++xi) { // for each output pixel which is an r/phi pair
 
                 float r = cg_polar.d_y[xi]; // Linear
                 if (radscale == sm::scaling_function::logarithmic) {
