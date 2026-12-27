@@ -66,6 +66,10 @@ std::cout << q1 << std::endl;
 ```
 Output: `quaternion[wxyz]=(1,0,0,0)`
 
+When you stream a quaternion, the elements are output in the order 'w, x, y, z'.
+When writing a quaternion into a glTF file, it is necessary to instead write the elements in the order 'x, y, z, w'.
+In this case, you can use the method `quaternion<>::str_gltf`.
+
 ## Use in `constexpr` functions
 
 `sm::quaternion` is constexpr capabable and may be utilized in your
