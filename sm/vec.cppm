@@ -98,14 +98,28 @@ namespace sm
     struct vec
     {
         // The data itself is held in a member array
-        std::array<S, N> data;
+        std::array<S, N> data; // maybe make this arr to be like sm::mat?
 
+        // Our vec needs size and empty methods to behave like an std::array
         constexpr std::size_t size() const { return N; }
         constexpr bool empty() const { return N == 0; }
-        auto begin() { return this->data.begin(); }
-        auto end() { return this->data.end(); }
-        auto cbegin() { return this->data.cbegin(); }
-        auto cend() { return this->data.cend(); }
+
+        // It needs iterators
+        typedef std::array<S, N>::iterator iterator;
+        typedef std::array<S, N>::const_iterator const_iterator;
+        iterator begin() { return this->data.begin(); }
+        iterator end() { return this->data.end(); }
+        const_iterator cbegin() const { return this->data.cbegin(); }
+        const_iterator cend() const { return this->data.cend(); }
+
+        // The at() method
+        S at (const std::size_t idx) const { return this->data.at (idx); }
+
+        // It needs an array operator
+        //! Access elements of the underlying array (returns ref, so not const)
+        constexpr S& operator[] (const std::size_t idx) noexcept { return this->data[idx]; }
+        //! Access elements of the underlying array with const promise
+        constexpr S operator[] (const std::size_t idx) const noexcept { return this->data[idx]; }
 
         //! \return the first component of the vector
         template <std::size_t Ny = N> requires (Ny > 0)
@@ -378,7 +392,7 @@ namespace sm
         {
             ss.precision (std::numeric_limits<S>::max_digits10);
             bool first = true;
-            for (auto i : *this) {
+            for (auto i : this->data) {
                 if (first) {
                     first = false;
                 } else {
