@@ -513,6 +513,14 @@ export namespace sm
             return quaternion<F>{ -this->w, -this->x, -this->y, -this->z };
         }
 
+        //! The default string output order is w,x,y,z
+        std::string str() const
+        {
+            std::stringstream ss;
+            ss << this->w << "," << this->x << "," << this->y << "," << this->z;
+            return ss.str();
+        }
+
         //! glTF reads quaternion strings as x,y,z,w
         std::string str_gltf() const
         {

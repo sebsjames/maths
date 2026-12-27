@@ -57,7 +57,7 @@ sm::quaternion<float> q2 = q1; // Assignment works as expected
 
 You can use **equality** and **inequality operators** on a quaternion: `q1 == q2` and `q1 != q2`.
 
-## Streaming
+## Streaming and text output
 
 You can stream a quaternion object:
 ```c++
@@ -67,8 +67,20 @@ std::cout << q1 << std::endl;
 Output: `quaternion[wxyz]=(1,0,0,0)`
 
 When you stream a quaternion, the elements are output in the order 'w, x, y, z'.
+If you want just the elements, comma separated, use `quaternion<>::str`:
+
+```c++
+std::cout << q1.str() << std::endl;
+```
+Output: `1,0,0,0`
+
 When writing a quaternion into a glTF file, it is necessary to instead write the elements in the order 'x, y, z, w'.
 In this case, you can use the method `quaternion<>::str_gltf`.
+
+```c++
+std::cout << q1.str_gltf() << std::endl;
+```
+Output: `0,0,0,1`
 
 ## Use in `constexpr` functions
 
