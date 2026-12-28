@@ -14,7 +14,7 @@ int main()
     sm::vec<std::complex<double>, 4> cplx;
     cplx.set_from (std::pow(1i, 2));
     std::cout << "Complex*2: " << cplx*2.0 << std::endl;
-#if 0
+
     sm::vec<float, 4> v = {1,2,3};
     // Test x(), y() etc members
     std::cout << "x: " << v.x() << std::endl;
@@ -58,21 +58,24 @@ int main()
     std::cout << vv1 << "." << vv2 << " = " << dp << std::endl;
 
     // Assignment
-#if 0 //  Copy FROM std::array to vec is NO good
+#if 1 //  Copy FROM std::array to vec<>::data is ok
     // Test init from array
     std::array<float, 3> arr = { 2,3,4 };
-    sm::vec<float, 3> varr = arr; // Tried overloading operator= to no avail.
+    sm::vec<float, 3> varr;
+    varr.data = arr;
     std::cout << "sm::vec from array: " << varr << std::endl;
 #endif
 
-#if 1 // copy FROM vec TO std::array is OK
+#if 1 // copy FROM vec TO std::array was OK, but no longer
     // Test init from array
-    sm::vec<float, 3> varr = { 2, 3, 4 };
-    std::array<float, 3> arr = varr; // copy TO std::array
-    std::cout << "std::array assigned to from sm::vec: ";
-    for (auto a : arr) { std::cout << a << ", "; }
+    sm::vec<float, 3> varr2 = { 2, 3, 4 };
+    std::array<float, 3> arr2 = varr2.data; // copy TO std::array by copying data
+    std::cout << "std::array copied from sm::vec: ";
+    for (auto a : arr2) { std::cout << a << ", "; }
     std::cout << std::endl;
 #endif
+
+    // FIXME: Add construction from std::array (currently have NO constructors!)
 
     // Test scalar multiply
     vv2 *= 2UL;
@@ -285,6 +288,6 @@ int main()
         || maxes.argmax(4) != 3
         || maxes.argmax(5) != 3
         || maxes.argmax(6) != 5) { --rtn; }
-#endif
+
     return rtn;
 }
