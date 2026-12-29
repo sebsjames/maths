@@ -565,6 +565,10 @@ add_executable(trait_tests_has_size trait_tests_has_size.cpp)
 target_link_libraries(trait_tests_has_size PRIVATE sm)
 add_test(trait_tests_has_size trait_tests_has_size)
 
+add_executable(trait_tests_copyable_container trait_tests_copyable_container.cpp)
+target_link_libraries(trait_tests_copyable_container PRIVATE sm)
+add_test(trait_tests_copyable_container trait_tests_copyable_container)
+
 add_executable(flags1 flags1.cpp)
 target_link_libraries (flags1 PRIVATE sm)
 add_test(flags1 flags1)
