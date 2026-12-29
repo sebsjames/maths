@@ -89,12 +89,10 @@ namespace sm
         constexpr bool empty() const { return N == 0; }
 
         // It needs iterators
-        typedef std::array<S, N>::iterator iterator;
-        typedef std::array<S, N>::const_iterator const_iterator;
-        constexpr iterator begin() { return this->data.begin(); }
-        constexpr iterator end() { return this->data.end(); }
-        constexpr const_iterator cbegin() const { return this->data.cbegin(); }
-        constexpr const_iterator cend() const { return this->data.cend(); }
+        constexpr std::array<S, N>::iterator begin() { return this->data.begin(); }
+        constexpr std::array<S, N>::iterator end() { return this->data.end(); }
+        constexpr std::array<S, N>::const_iterator cbegin() const { return this->data.cbegin(); }
+        constexpr std::array<S, N>::const_iterator cend() const { return this->data.cend(); }
 
         // The at() method
         S at (const std::size_t idx) const { return this->data.at (idx); }
