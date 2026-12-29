@@ -70,9 +70,11 @@ if(NOT APPLE) # Could review constexpr on Mac for up to date Mac OS 26+
   add_test(vec_constexpr1 vec_constexpr1)
 endif()
 
+if(0) # casting a vec is no longer relevant (vec is not basd on std::array now)
 add_executable(vec_casting1 vec_casting1.cpp)
 target_link_libraries(vec_casting1 PRIVATE sm)
 add_test(vec_casting1 vec_casting1)
+endif()
 
 add_executable(vec_asmapkey1 vec_asmapkey1.cpp)
 target_link_libraries(vec_asmapkey1 PRIVATE sm)

@@ -36,7 +36,6 @@ export import sm.interval;
 
 namespace sm
 {
-
     /*
      * This is a workaround for an issue that shows up in GCC but not in Clang.
      *
@@ -107,10 +106,10 @@ namespace sm
         // It needs iterators
         typedef std::array<S, N>::iterator iterator;
         typedef std::array<S, N>::const_iterator const_iterator;
-        iterator begin() { return this->data.begin(); }
-        iterator end() { return this->data.end(); }
-        const_iterator cbegin() const { return this->data.cbegin(); }
-        const_iterator cend() const { return this->data.cend(); }
+        constexpr iterator begin() { return this->data.begin(); }
+        constexpr iterator end() { return this->data.end(); }
+        constexpr const_iterator cbegin() const { return this->data.cbegin(); }
+        constexpr const_iterator cend() const { return this->data.cend(); }
 
         // The at() method
         S at (const std::size_t idx) const { return this->data.at (idx); }
@@ -1520,7 +1519,7 @@ namespace sm
             S l = this->length();
             this->data[0] = sm::cem::cos (_ang);
             this->data[1] = sm::cem::sin (_ang);
-            this->data *= l > S{0} ? l : S{1};
+            (*this) *= l > S{0} ? l : S{1};
         }
 
         /*!
