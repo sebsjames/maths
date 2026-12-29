@@ -5,10 +5,10 @@
  * See https://github.com/sebsjames/maths
  *
  * \file
- * \brief An N dimensional vector class template which derives from std::array.
+ * \brief An N dimensional vector class template
  *
  * \author Seb James (with thanks to Konrad Rudolph and Miguel Avila for code review)
- * \date April 2020
+ * \date April 2020, with change to *not* being derived from std::array in Dec 2026.
  */
 module;
 
@@ -55,32 +55,17 @@ namespace sm
     /*!
      * \brief N-D vector class
      *
-     * An N dimensional vector class template which derives from std::array. vec
-     * components are of scalar type S. It is anticipated that S will be set either to
-     * floating point scalar types such as float or double, or to integer scalar types
-     * such as std::int32_t, long long int and so on. Thus, a typical (and in fact, the default)
-     * signature would be:
+     * An N dimensional mathematic vector class template. vec components are of scalar type S. It is
+     * anticipated that S will be set either to floating point scalar types such as float or double,
+     * or to integer scalar types such as std::int32_t, long long int and so on. Thus, a typical
+     * (and in fact, the default) signature would be:
      *
      * vec<float, 3> v;
      *
-     * The class inherits std:array's fixed-size array of memory for storing the
-     * components of the vector. It adds numerous methods which allow objects of type
-     * vec to have arithmetic operations applied to them, either scalar (add a scalar
-     * to all elements; divide all elements by a scalar, etc) or vector (including dot
-     * and cross products, normalization and so on.
-     *
-     * Because sm::vec extends std::array, it works best when compiled with a
-     * c++-17 compiler (although it can be compiled with a c++-11 compiler). This is
-     * because std::array is an 'aggregate class' with no user-provided constructors,
-     * and sm::vec does not add any of its own constructors. Prior to c++-17,
-     * aggregate classes were not permitted to have base classes. So, if you want to do:
-     *
-     * vec<float, 3> v = { 1.0f , 1.0f, 1.0f };
-     *
-     * You need c++-17. Otherwise, restrict your client code to doing:
-     *
-     * vec<float, 3> v;
-     * v[0] = 1.0f; v[1] = 1.0f; v[2] = 1.0f;
+     * The aggregate class uses std:array's fixed-size array of memory for storing the components of
+     * the vector. It provides numerous methods which allow objects of type vec to have arithmetic
+     * operations applied to them, either scalar (add a scalar to all elements; divide all elements
+     * by a scalar, etc) or vector (including dot and cross products, normalization and so on.
      */
     export template <typename S, std::size_t N> struct vec;
 
