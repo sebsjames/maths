@@ -90,6 +90,7 @@ namespace sm
 
         // We need to alias the value type, S as value_type
         typedef S value_type;
+        typedef std::array<S, N>::size_type size_type;
 
         // It needs iterators
         typedef std::array<S, N>::iterator iterator;
@@ -99,8 +100,13 @@ namespace sm
         constexpr const_iterator cbegin() const { return this->data.cbegin(); }
         constexpr const_iterator cend() const { return this->data.cend(); }
 
-        // The at() method
+        // It needs some methods that are found in std::array
         S at (const std::size_t idx) const { return this->data.at (idx); }
+
+        template <typename Sy=S>
+        constexpr void fill (const Sy val) { this->data.fill (val); }
+
+        constexpr void swap (sm::vec<S, N>& other) { this->data.swap (other.data); }
 
         // It needs an array operator
         //! Access elements of the underlying array (returns ref, so not const)
