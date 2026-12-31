@@ -399,7 +399,7 @@ namespace sm
         {
             ss.precision (std::numeric_limits<S>::max_digits10);
             bool first = true;
-            for (auto i : this->arr) {
+            for (auto i : *this) {
                 if (first) {
                     first = false;
                 } else {
@@ -948,7 +948,7 @@ namespace sm
             if (this->empty()) { return S{0}; }
             Sy _mean = this->mean<Sy>();
             Sy sos_deviations = Sy{0};
-            for (const S val : this->arr) {
+            for (S val : *this) {
                 sos_deviations += ((val - _mean) * (val - _mean));
             }
             std::int64_t sz = this->size();
@@ -1551,7 +1551,7 @@ namespace sm
          * Hadamard product - elementwise multiplication. If the vectors are of
          * differing lengths, then an exception is thrown.
          *
-         * \return Hadamard product of left hand size this->arr and right hand size (\a v)
+         * \return Hadamard product of left hand side this->arr and right hand side (\a v)
          */
         template<typename Sy=S>
         constexpr vec<S, N> operator* (const vec<Sy, N>& v) const noexcept
