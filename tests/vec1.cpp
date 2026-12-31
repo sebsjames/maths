@@ -66,7 +66,7 @@ int main()
     std::cout << "sm::vec from array: " << varr << std::endl;
 #endif
 
-#if 1 // copy FROM vec TO std::array was OK, but no longer
+#if 1 // copy FROM vec TO std::array was OK, but no longer, so have to copy from vec<>::data to array<>
     // Test init from array
     sm::vec<float, 3> varr2 = { 2, 3, 4 };
     std::array<float, 3> arr2 = varr2.data; // copy TO std::array by copying data
@@ -74,8 +74,6 @@ int main()
     for (auto a : arr2) { std::cout << a << ", "; }
     std::cout << std::endl;
 #endif
-
-    // FIXME: Add construction from std::array (currently have NO constructors!)
 
     // Test scalar multiply
     vv2 *= 2UL;
