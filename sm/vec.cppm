@@ -658,7 +658,7 @@ namespace sm
         constexpr bool checkunit() const noexcept
         {
             auto subtract_squared = [](Sy a, Sy b) { return static_cast<Sy>(a - b * b); };
-            const Sy metric = std::accumulate (this->cbegin(), this->cend(), Sy{1}, subtract_squared);
+            const Sy metric = std::accumulate (this->begin(), this->end(), Sy{1}, subtract_squared);
             if (sm::cem::abs(metric) > sm::vec<Sy>::unit_thresh()) {
                 return false;
             }
@@ -676,9 +676,9 @@ namespace sm
             auto add_squared = [](Sy a, S b) { return a + b * b; };
             // Add check on whether return type Sy is integral or float. If integral, then std::round then cast the result of sqrt()
             if constexpr (std::is_integral<std::decay_t<Sy>>::value == true) {
-                return static_cast<Sy>(std::round(sm::cem::sqrt(std::accumulate(this->cbegin(), this->cend(), Sy{0}, add_squared))));
+                return static_cast<Sy>(std::round(sm::cem::sqrt(std::accumulate(this->begin(), this->end(), Sy{0}, add_squared))));
             } else {
-                return sm::cem::sqrt(std::accumulate(this->cbegin(), this->cend(), Sy{0}, add_squared));
+                return sm::cem::sqrt(std::accumulate(this->begin(), this->end(), Sy{0}, add_squared));
             }
         }
 
@@ -758,14 +758,14 @@ namespace sm
         constexpr Sy sos() const noexcept
         {
             auto add_squared = [](Sy a, S b) { return a + b * b; };
-            return std::accumulate (this->cbegin(), this->cend(), Sy{0}, add_squared);
+            return std::accumulate (this->begin(), this->end(), Sy{0}, add_squared);
         }
 
         //! Return the value of the longest component of the vector.
         constexpr S longest() const noexcept
         {
             auto abs_compare = [](S a, S b) { return (sm::cem::abs(a) < sm::cem::abs(b)); };
-            auto thelongest = std::max_element (this->cbegin(), this->cend(), abs_compare);
+            auto thelongest = std::max_element (this->begin(), this->end(), abs_compare);
             S rtn = *thelongest;
             return rtn;
         }
@@ -776,12 +776,12 @@ namespace sm
             std::size_t idx = 0;
             if constexpr (std::is_scalar<std::decay_t<S>>::value) {
                 auto abs_compare = [](S a, S b) { return (sm::cem::abs(a) < sm::cem::abs(b)); };
-                auto thelongest = std::max_element (this->cbegin(), this->cend(), abs_compare);
-                idx = (thelongest - this->cbegin());
+                auto thelongest = std::max_element (this->begin(), this->end(), abs_compare);
+                idx = (thelongest - this->begin());
             } else {
                 auto vec_compare = [](S a, S b) { return (a.length() < b.length()); };
-                auto thelongest = std::max_element (this->cbegin(), this->cend(), vec_compare);
-                idx = (thelongest - this->cbegin());
+                auto thelongest = std::max_element (this->begin(), this->end(), vec_compare);
+                idx = (thelongest - this->begin());
             }
             return idx;
         }
@@ -790,7 +790,7 @@ namespace sm
         constexpr S shortest() const noexcept
         {
             auto abs_compare = [](S a, S b) { return (sm::cem::abs(a) > sm::cem::abs(b)); };
-            auto theshortest = std::max_element (this->cbegin(), this->cend(), abs_compare);
+            auto theshortest = std::max_element (this->begin(), this->end(), abs_compare);
             S rtn = *theshortest;
             return rtn;
         }
@@ -802,12 +802,12 @@ namespace sm
             // Check on the type S. If S is a vec thing, then abs_compare needs to be different.
             if constexpr (std::is_scalar<std::decay_t<S>>::value) {
                 auto abs_compare = [](S a, S b) { return (sm::cem::abs(a) > sm::cem::abs(b)); };
-                auto theshortest = std::max_element (this->cbegin(), this->cend(), abs_compare);
-                idx = (theshortest - this->cbegin());
+                auto theshortest = std::max_element (this->begin(), this->end(), abs_compare);
+                idx = (theshortest - this->begin());
             } else {
                 auto vec_compare = [](S a, S b) { return (a.length() > b.length()); };
-                auto theshortest = std::max_element (this->cbegin(), this->cend(), vec_compare);
-                idx = (theshortest - this->cbegin());
+                auto theshortest = std::max_element (this->begin(), this->end(), vec_compare);
+                idx = (theshortest - this->begin());
             }
             return idx;
         }
@@ -815,7 +815,7 @@ namespace sm
         //! Return the value of the maximum (most positive) component of the vector.
         constexpr S max() const noexcept
         {
-            auto themax = std::max_element (this->cbegin(), this->cend());
+            auto themax = std::max_element (this->begin(), this->end());
             S rtn = *themax;
             return rtn;
         }
@@ -823,24 +823,24 @@ namespace sm
         //! Return the index of the maximum (most positive) component of the vector.
         constexpr std::size_t argmax() const noexcept
         {
-            auto themax = std::max_element (this->cbegin(), this->cend());
-            std::size_t idx = (themax - this->cbegin());
+            auto themax = std::max_element (this->begin(), this->end());
+            std::size_t idx = (themax - this->begin());
             return idx;
         }
 
         //! Return the index of the maximum (most positive) component of the vector in the first_n elements
         constexpr std::size_t argmax (const std::size_t first_n) const noexcept
         {
-            auto eiter = first_n >= this->size() ? this->cend() : this->cbegin() + first_n;
-            auto themax = std::max_element (this->cbegin(), eiter);
-            std::size_t idx = (themax - this->cbegin());
+            auto eiter = first_n >= this->size() ? this->end() : this->begin() + first_n;
+            auto themax = std::max_element (this->begin(), eiter);
+            std::size_t idx = (themax - this->begin());
             return idx;
         }
 
         //! Return the value of the minimum (smallest or most negative) component of the vector.
         constexpr S min() const noexcept
         {
-            auto themin = std::min_element (this->cbegin(), this->cend());
+            auto themin = std::min_element (this->begin(), this->end());
             S rtn = *themin;
             return rtn;
         }
@@ -848,7 +848,7 @@ namespace sm
         //! Return the index of the minimum (smallest or most negative) component of the vector.
         constexpr std::size_t argmin() const noexcept
         {
-            auto themin = std::min_element (this->cbegin(), this->cend());
+            auto themin = std::min_element (this->begin(), this->end());
             std::size_t idx = (themin - this->begin());
             return idx;
         }
@@ -856,21 +856,21 @@ namespace sm
         //! Return the range of the vec (the min and max values of the vec)
         constexpr sm::interval<S> range() const noexcept
         {
-            auto mm = std::minmax_element (this->cbegin(), this->cend());
+            auto mm = std::minmax_element (this->begin(), this->end());
             return sm::interval<S>(*mm.first, *mm.second);
         }
 
         //! Return true if any element is zero
         constexpr bool has_zero() const noexcept
         {
-            return std::any_of (this->cbegin(), this->cend(), [](S i){ return i == S{0}; });
+            return std::any_of (this->begin(), this->end(), [](S i){ return i == S{0}; });
         }
 
         //! Return true if any element is infinity
         constexpr bool has_inf() const noexcept
         {
             if constexpr (std::numeric_limits<S>::has_infinity) {
-                return std::any_of (this->cbegin(), this->cend(), [](S i){return sm::cem::isinf(i);});
+                return std::any_of (this->begin(), this->end(), [](S i){return sm::cem::isinf(i);});
             } else {
                 return false;
             }
@@ -880,7 +880,7 @@ namespace sm
         constexpr bool has_nan() const noexcept
         {
             if constexpr (std::numeric_limits<S>::has_quiet_NaN || std::numeric_limits<S>::has_signaling_NaN) {
-                return std::any_of (this->cbegin(), this->cend(), [](S i){return sm::cem::isnan(i);});
+                return std::any_of (this->begin(), this->end(), [](S i){return sm::cem::isnan(i);});
             } else {
                 return false;
             }
@@ -936,7 +936,7 @@ namespace sm
         template<typename Sy=S>
         constexpr Sy mean() const noexcept
         {
-            const Sy sum = std::accumulate (this->cbegin(), this->cend(), Sy{0});
+            const Sy sum = std::accumulate (this->begin(), this->end(), Sy{0});
             return sum / this->size();
         }
 
@@ -968,7 +968,7 @@ namespace sm
         template<typename Sy=S>
         constexpr Sy sum() const noexcept
         {
-            return std::accumulate (this->cbegin(), this->cend(), Sy{0});
+            return std::accumulate (this->begin(), this->end(), Sy{0});
         }
 
         //! Return the product of the elements
@@ -976,7 +976,7 @@ namespace sm
         constexpr Sy product() const noexcept
         {
             auto _product = [](Sy a, S b) mutable { return a ? a * b : b; };
-            return std::accumulate (this->cbegin(), this->cend(), Sy{0}, _product);
+            return std::accumulate (this->begin(), this->end(), Sy{0}, _product);
         }
 
         /*!
@@ -988,7 +988,7 @@ namespace sm
         {
             vec<S, N> rtn{};
             auto raise_to_p = [p](S elmnt) -> S { return static_cast<S>(sm::cem::pow (elmnt, p)); };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), raise_to_p);
+            std::transform (this->begin(), this->end(), rtn.begin(), raise_to_p);
             return rtn;
         }
         //! Raise each element to the power p
@@ -1001,7 +1001,7 @@ namespace sm
             auto pi = p.cbegin();
             vec<S, N> rtn{};
             auto raise_to_p = [pi](S elmnt) mutable -> S { return static_cast<S>(sm::cem::pow (elmnt, (*pi++))); };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), raise_to_p);
+            std::transform (this->begin(), this->end(), rtn.begin(), raise_to_p);
             return rtn;
         }
         template<typename Sy=S>
@@ -1016,7 +1016,7 @@ namespace sm
         {
             vec<S, N> rtn{};
             auto _signum = [](S elmnt) -> S { return (elmnt > S{0} ? S{1} : (elmnt == S{0} ? S{0} : S{-1})); };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), _signum);
+            std::transform (this->begin(), this->end(), rtn.begin(), _signum);
             return rtn;
         }
         constexpr void signum_inplace() noexcept { for (auto& i : *this) { i = (i > S{0} ? S{1} : (i == S{0} ? S{0} : S{-1})); } }
@@ -1122,7 +1122,7 @@ namespace sm
         {
             vec<S, N> rtn{};
             auto _floor = [](S elmnt) -> S { return (sm::cem::floor (elmnt)); };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), _floor);
+            std::transform (this->begin(), this->end(), rtn.begin(), _floor);
             return rtn;
         }
         constexpr void floor_inplace() noexcept { for (auto& i : *this) { i = sm::cem::floor(i); } }
@@ -1132,7 +1132,7 @@ namespace sm
         {
             vec<S, N> rtn{};
             auto _trunc = [](S elmnt) -> S { return (sm::cem::trunc(elmnt)); };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), _trunc);
+            std::transform (this->begin(), this->end(), rtn.begin(), _trunc);
             return rtn;
         }
         constexpr void trunc_inplace() noexcept { for (auto& i : *this) { i = sm::cem::trunc(i); } }
@@ -1142,7 +1142,7 @@ namespace sm
         {
             vec<S, N> rtn{};
             auto _ceil = [](S elmnt) -> S { return (sm::cem::ceil (elmnt)); };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), _ceil);
+            std::transform (this->begin(), this->end(), rtn.begin(), _ceil);
             return rtn;
         }
         constexpr void ceil_inplace() noexcept { for (auto& i : *this) { i = sm::cem::ceil(i); } }
@@ -1156,7 +1156,7 @@ namespace sm
         {
             vec<S, N> rtn{};
             auto sqrt_element = [](S elmnt) -> S { return static_cast<S>(sm::cem::sqrt (elmnt)); };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), sqrt_element);
+            std::transform (this->begin(), this->end(), rtn.begin(), sqrt_element);
             return rtn;
         }
         //! Replace each element with its own square root
@@ -1171,7 +1171,7 @@ namespace sm
         {
             vec<S, N> rtn{};
             auto sq_element = [](S elmnt) -> S { return (elmnt * elmnt); };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), sq_element);
+            std::transform (this->begin(), this->end(), rtn.begin(), sq_element);
             return rtn;
         }
         //! Replace each element with its own square
@@ -1186,7 +1186,7 @@ namespace sm
         {
             vec<S, N> rtn{};
             auto log_element = [](S elmnt) -> S { return static_cast<S>(sm::cem::log (elmnt)); };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), log_element);
+            std::transform (this->begin(), this->end(), rtn.begin(), log_element);
             return rtn;
         }
         //! Replace each element with its own natural log
@@ -1201,7 +1201,7 @@ namespace sm
         {
             vec<S, N> rtn{};
             auto log_element = [](S elmnt) -> S { return static_cast<S>(sm::cem::log10 (elmnt)); };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), log_element);
+            std::transform (this->begin(), this->end(), rtn.begin(), log_element);
             return rtn;
         }
         //! Replace each element with its own log to base 10
@@ -1216,7 +1216,7 @@ namespace sm
         {
             vec<S, N> rtn{};
             auto exp_element = [](S elmnt) -> S { return static_cast<S>(sm::cem::exp (elmnt)); };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), exp_element);
+            std::transform (this->begin(), this->end(), rtn.begin(), exp_element);
             return rtn;
         }
         //! Replace each element with its own natural exponential
@@ -1231,7 +1231,7 @@ namespace sm
         {
             vec<S, N> rtn{};
             auto abs_element = [](S elmnt) -> S { return static_cast<S>(sm::cem::abs(elmnt)); };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), abs_element);
+            std::transform (this->begin(), this->end(), rtn.begin(), abs_element);
             return rtn;
         }
         //! Replace each element with its own absolute value
@@ -1241,28 +1241,28 @@ namespace sm
         constexpr bool operator<(const S rhs) const noexcept
         {
             auto _element_fails = [rhs](S a, S b) -> S { return a + (b < rhs ? S{0} : S{1}); };
-            return std::accumulate (this->cbegin(), this->cend(), S{0}, _element_fails) == S{0} ? true : false;
+            return std::accumulate (this->begin(), this->end(), S{0}, _element_fails) == S{0} ? true : false;
         }
 
         //! <= a scalar. Return true if every element is less than the scalar
         constexpr bool operator<=(const S rhs) const noexcept
         {
             auto _element_fails = [rhs](S a, S b) -> S { return a + (b <= rhs ? S{0} : S{1}); };
-            return std::accumulate (this->cbegin(), this->cend(), S{0}, _element_fails) == S{0} ? true : false;
+            return std::accumulate (this->begin(), this->end(), S{0}, _element_fails) == S{0} ? true : false;
         }
 
         //! Greater than a scalar. Return true if every element is gtr than the scalar
         constexpr bool operator>(const S rhs) const noexcept
         {
             auto _element_fails = [rhs](S a, S b) { return a + (b > rhs ? S{0} : S{1}); };
-            return std::accumulate (this->cbegin(), this->cend(), S{0}, _element_fails) == S{0} ? true : false;
+            return std::accumulate (this->begin(), this->end(), S{0}, _element_fails) == S{0} ? true : false;
         }
 
         //! >= a scalar. Return true if every element is gtr than the scalar
         constexpr bool operator>=(const S rhs) const noexcept
         {
             auto _element_fails = [rhs](S a, S b) { return a + (b >= rhs ? S{0} : S{1}); };
-            return std::accumulate (this->cbegin(), this->cend(), S{0}, _element_fails) == S{0} ? true : false;
+            return std::accumulate (this->begin(), this->end(), S{0}, _element_fails) == S{0} ? true : false;
         }
 
         /*!
@@ -1287,7 +1287,7 @@ namespace sm
         template<typename Sy=S>
         bool lexical_lessthan (const vec<Sy, N>& rhs) const noexcept
         {
-            return std::lexicographical_compare (this->cbegin(), this->cend(), rhs.cbegin(), rhs.cend());
+            return std::lexicographical_compare (this->begin(), this->end(), rhs.cbegin(), rhs.cend());
         }
 
         /*!
@@ -1335,7 +1335,7 @@ namespace sm
         {
             auto ri = rhs.cbegin();
             auto _element_fails = [ri](S a, S b) mutable { return a + (b < (*ri++) ? S{0} : S{1}); };
-            return std::accumulate (this->cbegin(), this->cend(), S{0}, _element_fails) == S{0} ? true : false;
+            return std::accumulate (this->begin(), this->end(), S{0}, _element_fails) == S{0} ? true : false;
         }
 
         //! Return true if each element of *this is <= its counterpart in rhs.
@@ -1344,7 +1344,7 @@ namespace sm
         {
             auto ri = rhs.cbegin();
             auto _element_fails = [ri](S a, S b) mutable { return a + (b <= (*ri++) ? S{0} : S{1}); };
-            return std::accumulate (this->cbegin(), this->cend(), S{0}, _element_fails) == S{0} ? true : false;
+            return std::accumulate (this->begin(), this->end(), S{0}, _element_fails) == S{0} ? true : false;
         }
 
         //! Return true if each element of *this is greater than its counterpart in rhs.
@@ -1353,7 +1353,7 @@ namespace sm
         {
             auto ri = rhs.cbegin();
             auto _element_fails = [ri](S a, S b) mutable { return a + (b > (*ri++) ? S{0} : S{1}); };
-            return std::accumulate (this->cbegin(), this->cend(), S{0}, _element_fails) == S{0} ? true : false;
+            return std::accumulate (this->begin(), this->end(), S{0}, _element_fails) == S{0} ? true : false;
         }
 
         //! Return true if each element of *this is >= its counterpart in rhs.
@@ -1362,7 +1362,7 @@ namespace sm
         {
             auto ri = rhs.cbegin();
             auto _element_fails = [ri](S a, S b) mutable { return a + (b >= (*ri++) ? S{0} : S{1}); };
-            return std::accumulate (this->cbegin(), this->cend(), S{0}, _element_fails) == S{0} ? true : false;
+            return std::accumulate (this->begin(), this->end(), S{0}, _element_fails) == S{0} ? true : false;
         }
 
         //! C++ modules change
@@ -1389,7 +1389,7 @@ namespace sm
         constexpr vec<S, N> operator-() const noexcept
         {
             vec<S, N> rtn{};
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), std::negate<S>());
+            std::transform (this->begin(), this->end(), rtn.begin(), std::negate<S>());
             return rtn;
         }
 
@@ -1412,7 +1412,7 @@ namespace sm
         {
             auto vi = v.cbegin();
             auto dot_product = [vi](S a, Sy b) mutable { return a + b * (*vi++); };
-            const S rtn = std::accumulate (this->cbegin(), this->cend(), S{0}, dot_product);
+            const S rtn = std::accumulate (this->begin(), this->end(), S{0}, dot_product);
             return rtn;
         }
 
@@ -1541,7 +1541,7 @@ namespace sm
         {
             vec<S, N> rtn{};
             auto mult_by_s = [s](S elmnt) { return elmnt * s; };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), mult_by_s);
+            std::transform (this->begin(), this->end(), rtn.begin(), mult_by_s);
             return rtn;
         }
 
@@ -1559,7 +1559,7 @@ namespace sm
             vec<S, N> rtn = {};
             auto vi = v.cbegin();
             auto mult_by_s = [vi](S lhs) mutable -> S { return lhs * static_cast<S>(*vi++); };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), mult_by_s);
+            std::transform (this->begin(), this->end(), rtn.begin(), mult_by_s);
             return rtn;
         }
 
@@ -1596,7 +1596,7 @@ namespace sm
             vec<S, N> rtn;
             for (std::size_t i = 0; i < N; ++i) { rtn[i] = S{0}; } // init rtn
             auto div_by_s = [s](S elmnt) { return elmnt / s; };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), div_by_s);
+            std::transform (this->begin(), this->end(), rtn.begin(), div_by_s);
             return rtn;
         }
 
@@ -1611,7 +1611,7 @@ namespace sm
         constexpr vec<S, N> operator/ (const vec<Sy, N>& v) const noexcept
         {
             vec<S, N> rtn{};
-            std::transform (this->cbegin(), this->cend(), v.cbegin(), rtn.begin(), std::divides<S>());
+            std::transform (this->begin(), this->end(), v.cbegin(), rtn.begin(), std::divides<S>());
             return rtn;
         }
 
@@ -1640,7 +1640,7 @@ namespace sm
         {
             vec<S, N> rtn{};
             auto add_s = [s](S elmnt) { return elmnt + s; };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), add_s);
+            std::transform (this->begin(), this->end(), rtn.begin(), add_s);
             return rtn;
         }
 
@@ -1649,7 +1649,7 @@ namespace sm
         {
             vec<S, N> rtn{};
             auto add_s = [s](S elmnt) { return elmnt + s; };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), add_s);
+            std::transform (this->begin(), this->end(), rtn.begin(), add_s);
             return rtn;
         }
 
@@ -1660,7 +1660,7 @@ namespace sm
             vec<S, N> vrtn{};
             auto vi = v.cbegin();
             auto add_v = [vi](S a) mutable { return a + (*vi++); };
-            std::transform (this->cbegin(), this->cend(), vrtn.begin(), add_v);
+            std::transform (this->begin(), this->end(), vrtn.begin(), add_v);
             return vrtn;
         }
 
@@ -1694,7 +1694,7 @@ namespace sm
         {
             vec<S, N> rtn{};
             auto subtract_s = [s](S elmnt) { return elmnt - s; };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), subtract_s);
+            std::transform (this->begin(), this->end(), rtn.begin(), subtract_s);
             return rtn;
         }
 
@@ -1703,7 +1703,7 @@ namespace sm
         {
             vec<S, N> rtn{};
             auto subtract_s = [s](S elmnt) { return elmnt - s; };
-            std::transform (this->cbegin(), this->cend(), rtn.begin(), subtract_s);
+            std::transform (this->begin(), this->end(), rtn.begin(), subtract_s);
             return rtn;
         }
 
@@ -1714,7 +1714,7 @@ namespace sm
             vec<S, N> vrtn{};
             auto vi = v.cbegin();
             auto subtract_v = [vi](S a) mutable { return a - (*vi++); };
-            std::transform (this->cbegin(), this->cend(), vrtn.begin(), subtract_v);
+            std::transform (this->begin(), this->end(), vrtn.begin(), subtract_v);
             return vrtn;
         }
 
