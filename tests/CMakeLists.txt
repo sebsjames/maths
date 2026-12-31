@@ -70,10 +70,6 @@ if(NOT APPLE) # Could review constexpr on Mac for up to date Mac OS 26+
   add_test(vec_constexpr1 vec_constexpr1)
 endif()
 
-add_executable(vec_casting1 vec_casting1.cpp)
-target_link_libraries(vec_casting1 PRIVATE sm)
-add_test(vec_casting1 vec_casting1)
-
 add_executable(vec_asmapkey1 vec_asmapkey1.cpp)
 target_link_libraries(vec_asmapkey1 PRIVATE sm)
 add_test(vec_asmapkey1 vec_asmapkey1)
@@ -562,6 +558,10 @@ add_test(trait_tests_number_type trait_tests_number_type)
 add_executable(trait_tests_has_size trait_tests_has_size.cpp)
 target_link_libraries(trait_tests_has_size PRIVATE sm)
 add_test(trait_tests_has_size trait_tests_has_size)
+
+add_executable(trait_tests_copyable_container trait_tests_copyable_container.cpp)
+target_link_libraries(trait_tests_copyable_container PRIVATE sm)
+add_test(trait_tests_copyable_container trait_tests_copyable_container)
 
 add_executable(flags1 flags1.cpp)
 target_link_libraries (flags1 PRIVATE sm)

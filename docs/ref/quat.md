@@ -84,7 +84,7 @@ Output: `0,0,0,1`
 
 ## Use in `constexpr` functions
 
-`sm::quaternion` is constexpr capabable and may be utilized in your
+`sm::quaternion` is constexpr capable and may be utilized in your
 constexpr functions.
 
 ## Operations on a quaternion

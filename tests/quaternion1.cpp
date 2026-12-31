@@ -137,7 +137,7 @@ int main()
     float amountf;
     sm::interval<float> metric_rangef (0.0f, 0.0f);
     for (unsigned int i = 0; i < 1000000; ++i) {
-        rngf.get(vecf);
+        rngf.get(vecf.arr);
         vecf.renormalize();
         amountf = rngf.get();
         q_unitf.rotate (vecf, amountf);
@@ -158,7 +158,7 @@ int main()
     double amountd;
     sm::interval<double> metric_ranged (0.0f, 0.0f);
     for (unsigned int i = 0; i < 1000000; ++i) {
-        rngd.get(vecd);
+        rngd.get(vecd.arr);
         vecd.renormalize();
         amountd = rngd.get();
         q_unitd.rotate (vecd, amountd);

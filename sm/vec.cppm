@@ -5,10 +5,10 @@
  * See https://github.com/sebsjames/maths
  *
  * \file
- * \brief An N dimensional vector class template which derives from std::array.
+ * \brief An N dimensional vector class template
  *
  * \author Seb James (with thanks to Konrad Rudolph and Miguel Avila for code review)
- * \date April 2020
+ * \date April 2020, with change to *not* being derived from std::array in Dec 2026.
  */
 module;
 
@@ -36,7 +36,6 @@ export import sm.interval;
 
 namespace sm
 {
-
     /*
      * This is a workaround for an issue that shows up in GCC but not in Clang.
      *
@@ -56,32 +55,17 @@ namespace sm
     /*!
      * \brief N-D vector class
      *
-     * An N dimensional vector class template which derives from std::array. vec
-     * components are of scalar type S. It is anticipated that S will be set either to
-     * floating point scalar types such as float or double, or to integer scalar types
-     * such as std::int32_t, long long int and so on. Thus, a typical (and in fact, the default)
-     * signature would be:
+     * An N dimensional mathematical vector class template. vec components are of scalar type S. It
+     * is anticipated that S will be set either to floating point scalar types such as float or
+     * double, or to integer scalar types such as std::int32_t, long long int and so on. Thus, a
+     * typical (and in fact, the default) signature would be:
      *
      * vec<float, 3> v;
      *
-     * The class inherits std:array's fixed-size array of memory for storing the
-     * components of the vector. It adds numerous methods which allow objects of type
-     * vec to have arithmetic operations applied to them, either scalar (add a scalar
-     * to all elements; divide all elements by a scalar, etc) or vector (including dot
-     * and cross products, normalization and so on.
-     *
-     * Because sm::vec extends std::array, it works best when compiled with a
-     * c++-17 compiler (although it can be compiled with a c++-11 compiler). This is
-     * because std::array is an 'aggregate class' with no user-provided constructors,
-     * and sm::vec does not add any of its own constructors. Prior to c++-17,
-     * aggregate classes were not permitted to have base classes. So, if you want to do:
-     *
-     * vec<float, 3> v = { 1.0f , 1.0f, 1.0f };
-     *
-     * You need c++-17. Otherwise, restrict your client code to doing:
-     *
-     * vec<float, 3> v;
-     * v[0] = 1.0f; v[1] = 1.0f; v[2] = 1.0f;
+     * The aggregate class uses std:array's fixed-size array of memory for storing the components of
+     * the vector. It provides numerous methods which allow objects of type vec to have arithmetic
+     * operations applied to them, either scalar (add a scalar to all elements; divide all elements
+     * by a scalar, etc) or vector (including dot and cross products, normalization and so on.
      */
     export template <typename S, std::size_t N> struct vec;
 
@@ -95,8 +79,55 @@ namespace sm
     export template <typename S, std::size_t N> std::ostream& operator<< (std::ostream&, const vec<S, N>&);
 
     export template <typename S=float, std::size_t N=3>
-    struct vec : public std::array<S, N>
+    struct vec
     {
+        // The data itself is held in a member array
+        std::array<S, N> arr = {};
+
+        // We need aliases that match those in std::array
+        typedef S value_type;
+        typedef S* pointer;
+        typedef const S* const_pointer;
+        typedef std::array<S, N>::size_type size_type;
+        typedef std::array<S, N>::difference_type difference_type;
+        typedef std::array<S, N>::reference reference;
+        typedef std::array<S, N>::const_reference const_reference;
+        typedef std::array<S, N>::iterator iterator;
+        typedef std::array<S, N>::const_iterator const_iterator;
+        typedef std::array<S, N>::reverse_iterator reverse_iterator;
+        typedef std::array<S, N>::const_reverse_iterator const_reverse_iterator;
+
+        // Our vec needs size and empty methods to behave like an std::array
+        constexpr std::size_t size() const { return N; }
+        constexpr bool empty() const { return N == 0; }
+        constexpr std::size_t max_size() const noexcept { return N; }
+
+        // Our vec needs iterator functions
+        constexpr iterator begin() { return this->arr.begin(); }
+        constexpr const_iterator begin() const { return this->arr.cbegin(); }
+        constexpr const_iterator cbegin() const { return this->arr.cbegin(); }
+
+        constexpr iterator end() { return this->arr.end(); }
+        constexpr const_iterator end() const { return this->arr.cend(); }
+        constexpr const_iterator cend() const { return this->arr.cend(); }
+
+        // It needs some methods that are found in std::array
+        S at (const std::size_t idx) const { return this->arr.at (idx); }
+        template <typename Sy=S> constexpr void fill (const Sy val) { this->arr.fill (val); }
+        constexpr void swap (sm::vec<S, N>& other) { this->arr.swap (other.arr); }
+        constexpr const S* data() const noexcept { return this->arr.data(); }
+        constexpr S* data() noexcept { return this->arr.data(); }
+        constexpr const_reference front() const noexcept { return this->arr.front(); }
+        constexpr reference front() noexcept { return this->arr.front(); }
+        constexpr const_reference back() const noexcept { return this->arr.back(); }
+        constexpr reference back() noexcept { return this->arr.back(); }
+
+        // It needs an array operator
+        //! Access elements of the underlying array (returns ref, so not const)
+        constexpr S& operator[] (const std::size_t idx) noexcept { return this->arr[idx]; }
+        //! Access elements of the underlying array with const promise
+        constexpr S operator[] (const std::size_t idx) const noexcept { return this->arr[idx]; }
+
         //! \return the first component of the vector
         template <std::size_t Ny = N> requires (Ny > 0)
         constexpr S x() const noexcept { return (*this)[0]; }
@@ -571,7 +602,7 @@ namespace sm
         void randomize() noexcept
         {
             rand_uniform<S> ru;
-            ru.get (*this);
+            ru.get (this->arr);
         }
 
         /*!
@@ -584,7 +615,7 @@ namespace sm
         void randomize (S min, S max) noexcept
         {
             rand_uniform<S> ru (min, max);
-            ru.get (*this);
+            ru.get (this->arr);
         }
 
         /*!
@@ -597,7 +628,7 @@ namespace sm
         void randomize_normal (S _mean, S _sd) noexcept
         {
             rand_normal<S> rn (_mean, _sd);
-            rn.get (*this);
+            rn.get (this->arr);
         }
 
         /*!
@@ -832,14 +863,14 @@ namespace sm
         //! Return true if any element is zero
         constexpr bool has_zero() const noexcept
         {
-            return std::any_of (this->cbegin(), this->cend(), [](S i){ return i == S{0}; });
+            return std::any_of (this->begin(), this->end(), [](S i){ return i == S{0}; });
         }
 
         //! Return true if any element is infinity
         constexpr bool has_inf() const noexcept
         {
             if constexpr (std::numeric_limits<S>::has_infinity) {
-                return std::any_of (this->cbegin(), this->cend(), [](S i){return sm::cem::isinf(i);});
+                return std::any_of (this->begin(), this->end(), [](S i){return sm::cem::isinf(i);});
             } else {
                 return false;
             }
@@ -849,7 +880,7 @@ namespace sm
         constexpr bool has_nan() const noexcept
         {
             if constexpr (std::numeric_limits<S>::has_quiet_NaN || std::numeric_limits<S>::has_signaling_NaN) {
-                return std::any_of (this->cbegin(), this->cend(), [](S i){return sm::cem::isnan(i);});
+                return std::any_of (this->begin(), this->end(), [](S i){return sm::cem::isnan(i);});
             } else {
                 return false;
             }
@@ -1520,7 +1551,7 @@ namespace sm
          * Hadamard product - elementwise multiplication. If the vectors are of
          * differing lengths, then an exception is thrown.
          *
-         * \return Hadamard product of left hand size (*this) and right hand size (\a v)
+         * \return Hadamard product of left hand side this->arr and right hand side (\a v)
          */
         template<typename Sy=S>
         constexpr vec<S, N> operator* (const vec<Sy, N>& v) const noexcept
@@ -1574,7 +1605,7 @@ namespace sm
          *
          * If the vectors are of differing lengths, then an exception is thrown.
          *
-         * \return elementwise division of left hand size (*this) by right hand size (\a v)
+         * \return elementwise division of left hand side this->arr by right hand side (\a v)
          */
         template<typename Sy=S>
         constexpr vec<S, N> operator/ (const vec<Sy, N>& v) const noexcept
