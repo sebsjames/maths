@@ -55,10 +55,10 @@ namespace sm
     /*!
      * \brief N-D vector class
      *
-     * An N dimensional mathematic vector class template. vec components are of scalar type S. It is
-     * anticipated that S will be set either to floating point scalar types such as float or double,
-     * or to integer scalar types such as std::int32_t, long long int and so on. Thus, a typical
-     * (and in fact, the default) signature would be:
+     * An N dimensional mathematical vector class template. vec components are of scalar type S. It
+     * is anticipated that S will be set either to floating point scalar types such as float or
+     * double, or to integer scalar types such as std::int32_t, long long int and so on. Thus, a
+     * typical (and in fact, the default) signature would be:
      *
      * vec<float, 3> v;
      *
@@ -82,7 +82,7 @@ namespace sm
     struct vec
     {
         // The data itself is held in a member array
-        std::array<S, N> arr; // maybe make this arr to be like sm::mat?. Yes especially as data.data exists
+        std::array<S, N> arr = {};
 
         // We need aliases that match those in std::array
         typedef S value_type;
