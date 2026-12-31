@@ -1605,7 +1605,7 @@ namespace sm
          *
          * If the vectors are of differing lengths, then an exception is thrown.
          *
-         * \return elementwise division of left hand size this->arr by right hand size (\a v)
+         * \return elementwise division of left hand side this->arr by right hand side (\a v)
          */
         template<typename Sy=S>
         constexpr vec<S, N> operator/ (const vec<Sy, N>& v) const noexcept
