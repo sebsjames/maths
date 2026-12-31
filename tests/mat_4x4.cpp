@@ -189,7 +189,7 @@ int main()
 
     // test matrix times vec<T,4> multiplication  std::array = mat * sm::vec
     sm::vec<float, 4> v4 = {1,0,0,0};
-    std::array<float, 4> r = mult4 * v4;
+    std::array<float, 4> r = (mult4 * v4).data;
     std::cout << " mult4 * " << v4 << ": (" << r[0] << "," << r[1] << "," << r[2] << "," << r[3] << ")\n";
     if ((r[0]==15 && r[1]==17 && r[2]==0 && r[3]==0) == false) {
         ++rtn;
