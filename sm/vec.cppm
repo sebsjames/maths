@@ -104,8 +104,11 @@ namespace sm
 
         // Our vec needs iterator functions
         constexpr iterator begin() { return this->arr.begin(); }
-        constexpr iterator end() { return this->arr.end(); }
+        constexpr const_iterator begin() const { return this->arr.cbegin(); }
         constexpr const_iterator cbegin() const { return this->arr.cbegin(); }
+
+        constexpr iterator end() { return this->arr.end(); }
+        constexpr const_iterator end() const { return this->arr.cend(); }
         constexpr const_iterator cend() const { return this->arr.cend(); }
 
         // It needs some methods that are found in std::array
