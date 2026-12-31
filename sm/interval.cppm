@@ -541,10 +541,11 @@ export namespace sm
                     T_el maxlen = 0;
                     T_el minlen = std::numeric_limits<T_el>::max();
 
-                    for (auto v : values) {
+                    for (const auto& v : values) {
                         // (Vector version compares sqrt (v[0]*v[0] + v[1]*v[1] +...))
                         T_el vlen = 0;
-                        for (auto vi : v) { vlen += vi*vi; }
+                        auto _v = v; // copy to avoid error
+                        for (const auto& vi : _v) { vlen += vi * vi; }
                         if constexpr (ignore_infinities == true) {
                             if (vlen == std::numeric_limits<T_el>::infinity()) { continue; }
                         }
@@ -564,7 +565,7 @@ export namespace sm
                     using T_el = typename T::value_type; // If T is std::complex<float>, T_el will be float
                     // Note that there's no specialization of numeric_limits for std::complex, so set it up manually
                     sm::interval<T> r ({std::numeric_limits<T_el>::max(), std::numeric_limits<T_el>::max() }, T{0, 0});
-                    for (auto v : values) {
+                    for (const auto& v : values) {
                         if constexpr (ignore_infinities == true) {
                             if (sm::cem::isinf (std::real(v)) || sm::cem::isinf (std::imag(v))) { continue; }
                         }
@@ -577,7 +578,7 @@ export namespace sm
 
                 } else if constexpr (sm::number_type<T>::value == 1) { // scalar elements
                     sm::interval<T> r (std::numeric_limits<T>::max(), std::numeric_limits<T>::lowest());
-                    for (auto v : values) {
+                    for (const auto& v : values) {
                         if constexpr (ignore_infinities == true) { if (sm::cem::isinf (v)) { continue; } }
                         r.max = v > r.max ? v : r.max;
                         r.min = v < r.min ? v : r.min;
@@ -608,10 +609,11 @@ export namespace sm
                 T_el maxlen = 0;
                 T_el minlen = std::numeric_limits<T_el>::max();
 
-                for (auto v : values) {
+                for (const auto& v : values) {
                     // (Vector version compares sqrt (v[0]*v[0] + v[1]*v[1] +...))
                     T_el vlen = 0;
-                    for (auto vi : v) { vlen += vi*vi; }
+                    auto _v = v; // copy to avoid error
+                    for (const auto& vi : _v) { vlen += vi * vi; }
                     vlen = std::sqrt (vlen);
                     if (vlen > maxlen) {
                         maxlen = vlen;
@@ -628,7 +630,7 @@ export namespace sm
                 using T_el = typename T::value_type; // If T is std::complex<float>, T_el will be float
                 // Note that there's no specialization of numeric_limits for std::complex, so set it up manually
                 sm::interval<T> r ({std::numeric_limits<T_el>::max(), std::numeric_limits<T_el>::max() }, T{0, 0});
-                for (auto v : values) {
+                for (const auto& v : values) {
                     if constexpr (ignore_infinities == true) {
                         if (sm::cem::isinf (std::real(v)) || sm::cem::isinf (std::imag(v))) { continue; }
                     }
@@ -641,7 +643,7 @@ export namespace sm
 
             } else if constexpr (sm::number_type<T>::value == 1) { // scalar elements
                 sm::interval<T> r (std::numeric_limits<T>::max(), std::numeric_limits<T>::lowest());
-                for (auto v : values) {
+                for (const auto& v : values) {
                     if constexpr (ignore_infinities == true) { if (sm::cem::isinf (v)) { continue; } }
                     r.max = v > r.max ? v : r.max;
                     r.min = v < r.min ? v : r.min;
