@@ -998,7 +998,7 @@ namespace sm
         template<typename Sy=S>
         constexpr vec<S, N> pow (const vec<Sy, N>& p) const noexcept
         {
-            auto pi = p.cbegin();
+            auto pi = p.begin();
             vec<S, N> rtn{};
             auto raise_to_p = [pi](S elmnt) mutable -> S { return static_cast<S>(sm::cem::pow (elmnt, (*pi++))); };
             std::transform (this->begin(), this->end(), rtn.begin(), raise_to_p);
@@ -1007,7 +1007,7 @@ namespace sm
         template<typename Sy=S>
         constexpr void pow_inplace (const vec<Sy, N>& p) noexcept
         {
-            auto pi = p.cbegin();
+            auto pi = p.begin();
             for (auto& i : *this) { i = static_cast<S>(sm::cem::pow (i, (*pi++))); }
         }
 
@@ -1287,7 +1287,7 @@ namespace sm
         template<typename Sy=S>
         bool lexical_lessthan (const vec<Sy, N>& rhs) const noexcept
         {
-            return std::lexicographical_compare (this->begin(), this->end(), rhs.cbegin(), rhs.cend());
+            return std::lexicographical_compare (this->begin(), this->end(), rhs.begin(), rhs.end());
         }
 
         /*!
@@ -1333,7 +1333,7 @@ namespace sm
         template<typename Sy=S>
         constexpr bool operator< (const vec<Sy, N>& rhs) const noexcept
         {
-            auto ri = rhs.cbegin();
+            auto ri = rhs.begin();
             auto _element_fails = [ri](S a, S b) mutable { return a + (b < (*ri++) ? S{0} : S{1}); };
             return std::accumulate (this->begin(), this->end(), S{0}, _element_fails) == S{0} ? true : false;
         }
@@ -1342,7 +1342,7 @@ namespace sm
         template<typename Sy=S>
         constexpr bool operator<= (const vec<Sy, N>& rhs) const noexcept
         {
-            auto ri = rhs.cbegin();
+            auto ri = rhs.begin();
             auto _element_fails = [ri](S a, S b) mutable { return a + (b <= (*ri++) ? S{0} : S{1}); };
             return std::accumulate (this->begin(), this->end(), S{0}, _element_fails) == S{0} ? true : false;
         }
@@ -1351,7 +1351,7 @@ namespace sm
         template<typename Sy=S>
         constexpr bool operator> (const vec<Sy, N>& rhs) const noexcept
         {
-            auto ri = rhs.cbegin();
+            auto ri = rhs.begin();
             auto _element_fails = [ri](S a, S b) mutable { return a + (b > (*ri++) ? S{0} : S{1}); };
             return std::accumulate (this->begin(), this->end(), S{0}, _element_fails) == S{0} ? true : false;
         }
@@ -1360,7 +1360,7 @@ namespace sm
         template<typename Sy=S>
         constexpr bool operator>= (const vec<Sy, N>& rhs) const noexcept
         {
-            auto ri = rhs.cbegin();
+            auto ri = rhs.begin();
             auto _element_fails = [ri](S a, S b) mutable { return a + (b >= (*ri++) ? S{0} : S{1}); };
             return std::accumulate (this->begin(), this->end(), S{0}, _element_fails) == S{0} ? true : false;
         }
@@ -1410,7 +1410,7 @@ namespace sm
         template<typename Sy=S>
         constexpr S dot (const vec<Sy, N>& v) const noexcept
         {
-            auto vi = v.cbegin();
+            auto vi = v.begin();
             auto dot_product = [vi](S a, Sy b) mutable { return a + b * (*vi++); };
             const S rtn = std::accumulate (this->begin(), this->end(), S{0}, dot_product);
             return rtn;
@@ -1557,7 +1557,7 @@ namespace sm
         constexpr vec<S, N> operator* (const vec<Sy, N>& v) const noexcept
         {
             vec<S, N> rtn = {};
-            auto vi = v.cbegin();
+            auto vi = v.begin();
             auto mult_by_s = [vi](S lhs) mutable -> S { return lhs * static_cast<S>(*vi++); };
             std::transform (this->begin(), this->end(), rtn.begin(), mult_by_s);
             return rtn;
@@ -1584,7 +1584,7 @@ namespace sm
         template <typename Sy=S>
         constexpr void operator*= (const vec<Sy, N>& v) noexcept
         {
-            auto vi = v.cbegin();
+            auto vi = v.begin();
             auto mult_by_s = [vi](S lhs) mutable -> S { return lhs * static_cast<S>(*vi++); };
             std::transform (this->begin(), this->end(), this->begin(), mult_by_s);
         }
@@ -1611,7 +1611,7 @@ namespace sm
         constexpr vec<S, N> operator/ (const vec<Sy, N>& v) const noexcept
         {
             vec<S, N> rtn{};
-            std::transform (this->begin(), this->end(), v.cbegin(), rtn.begin(), std::divides<S>());
+            std::transform (this->begin(), this->end(), v.begin(), rtn.begin(), std::divides<S>());
             return rtn;
         }
 
@@ -1631,7 +1631,7 @@ namespace sm
         template <typename Sy=S>
         constexpr void operator/= (const vec<Sy, N>& v) noexcept
         {
-            std::transform (this->begin(), this->end(), v.cbegin(), this->begin(), std::divides<S>());
+            std::transform (this->begin(), this->end(), v.begin(), this->begin(), std::divides<S>());
         }
 
         //! Scalar addition
@@ -1658,7 +1658,7 @@ namespace sm
         constexpr vec<S, N> operator+ (const vec<Sy, N>& v) const noexcept
         {
             vec<S, N> vrtn{};
-            auto vi = v.cbegin();
+            auto vi = v.begin();
             auto add_v = [vi](S a) mutable { return a + (*vi++); };
             std::transform (this->begin(), this->end(), vrtn.begin(), add_v);
             return vrtn;
@@ -1683,7 +1683,7 @@ namespace sm
         template<typename Sy=S>
         constexpr void operator+= (const vec<Sy, N>& v) noexcept
         {
-            auto vi = v.cbegin();
+            auto vi = v.begin();
             auto add_v = [vi](S a) mutable { return a + (*vi++); };
             std::transform (this->begin(), this->end(), this->begin(), add_v);
         }
@@ -1712,7 +1712,7 @@ namespace sm
         constexpr vec<S, N> operator- (const vec<Sy, N>& v) const noexcept
         {
             vec<S, N> vrtn{};
-            auto vi = v.cbegin();
+            auto vi = v.begin();
             auto subtract_v = [vi](S a) mutable { return a - (*vi++); };
             std::transform (this->begin(), this->end(), vrtn.begin(), subtract_v);
             return vrtn;
@@ -1737,7 +1737,7 @@ namespace sm
         template<typename Sy=S>
         constexpr void operator-= (const vec<Sy, N>& v) noexcept
         {
-            auto vi = v.cbegin();
+            auto vi = v.begin();
             auto subtract_v = [vi](S a) mutable { return a - (*vi++); };
             std::transform (this->begin(), this->end(), this->begin(), subtract_v);
         }
@@ -1785,7 +1785,7 @@ namespace sm
     {
         vec<S, N> division;
         auto lhs_div_by_vec = [lhs](S elmnt) { return static_cast<S>(lhs / elmnt); };
-        std::transform (rhs.cbegin(), rhs.cend(), division.begin(), lhs_div_by_vec);
+        std::transform (rhs.begin(), rhs.end(), division.begin(), lhs_div_by_vec);
         return division;
     }
 
@@ -1799,7 +1799,7 @@ namespace sm
     {
         vec<S, N> subtraction;
         auto lhs_minus_vec = [lhs](S elmnt) { return static_cast<S>(lhs - elmnt); };
-        std::transform (rhs.cbegin(), rhs.cend(), subtraction.begin(), lhs_minus_vec);
+        std::transform (rhs.begin(), rhs.end(), subtraction.begin(), lhs_minus_vec);
         return subtraction;
     }
 
