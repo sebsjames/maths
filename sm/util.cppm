@@ -70,7 +70,8 @@ export namespace sm::util
     void binary_write (std::ofstream& fout, const T& from)
     {
         if constexpr (sm::is_copyable_fixedsize<std::decay_t<T>>::value == true) {
-            for (auto el : from) { fout.write (reinterpret_cast<const char*>(&el), sizeof el); }
+            T _from = from; // workaround for discards qualifiers problem in sm::vec
+            for (auto el : _from) { fout.write (reinterpret_cast<const char*>(&el), sizeof el); }
         } else {
             // Should be ok for float, double, uint32_t etc
             fout.write (reinterpret_cast<const char*>(&from), sizeof from);
