@@ -116,16 +116,16 @@ namespace sm
 
         //! \return the first component of the vector
         template <std::size_t Ny = N> requires (Ny > 0)
-        constexpr S x() const noexcept { return this->data[0]; }
+        constexpr S x() const noexcept { return (*this)[0]; }
         //! \return the second component of the vector
         template <std::size_t Ny = N> requires (Ny > 1)
-        constexpr S y() const noexcept { return this->data[1]; }
+        constexpr S y() const noexcept { return (*this)[1]; }
         //! \return the third component of the vector
         template <std::size_t Ny = N> requires (Ny > 2)
-        constexpr S z() const noexcept { return this->data[2]; }
+        constexpr S z() const noexcept { return (*this)[2]; }
         //! \return the fourth component of the vector
         template <std::size_t Ny = N> requires (Ny > 3)
-        constexpr S w() const noexcept { return this->data[3]; }
+        constexpr S w() const noexcept { return (*this)[3]; }
 
         // Unit x vector
         template <std::size_t Ny = N> requires (Ny > 0)
@@ -162,14 +162,14 @@ namespace sm
         void set_from (const std::vector<Sy>& vec) noexcept
         {
             std::size_t n = std::min (N, vec.size());
-            for (std::size_t i = 0; i < n; ++i) { this->data[i] = vec[i]; }
+            for (std::size_t i = 0; i < n; ++i) { (*this)[i] = vec[i]; }
         }
 
         //! Set data members from an array the of same size and type.
         template <typename Sy=S>
         constexpr void set_from (const std::array<Sy, N>& ar) noexcept
         {
-            for (std::size_t i = 0; i < N; ++i) { this->data[i] = ar[i]; }
+            for (std::size_t i = 0; i < N; ++i) { (*this)[i] = ar[i]; }
         }
 
         /*!
@@ -180,7 +180,7 @@ namespace sm
         template <typename Sy=S>
         constexpr void set_from (const std::array<Sy, (N+1)>& ar) noexcept
         {
-            for (std::size_t i = 0; i < N; ++i) { this->data[i] = ar[i]; }
+            for (std::size_t i = 0; i < N; ++i) { (*this)[i] = ar[i]; }
         }
 
         /*!
@@ -192,8 +192,8 @@ namespace sm
         template <typename Sy=S>
         constexpr void set_from (const std::array<Sy, (N-1)>& ar) noexcept
         {
-            for (std::size_t i = 0; i < N-1; ++i) { this->data[i] = ar[i]; }
-            this->data[N-1] = S{0};
+            for (std::size_t i = 0; i < N-1; ++i) { (*this)[i] = ar[i]; }
+            (*this)[N-1] = S{0};
         }
 
         /*!
@@ -203,15 +203,15 @@ namespace sm
         template <typename Sy=S>
         constexpr void set_from (const vec<Sy, (N+1)>& v) noexcept
         {
-            for (std::size_t i = 0; i < N; ++i) { this->data[i] = v[i]; }
+            for (std::size_t i = 0; i < N; ++i) { (*this)[i] = v[i]; }
         }
 
         //! Set an N D vec from an (N-1) D vec.
         template <typename Sy=S>
         constexpr void set_from (const vec<Sy, (N-1)>& v) noexcept
         {
-            for (std::size_t i = 0; i < N-1; ++i) { this->data[i] = v[i]; }
-            this->data[N-1] = S{0};
+            for (std::size_t i = 0; i < N-1; ++i) { (*this)[i] = v[i]; }
+            (*this)[N-1] = S{0};
         }
 
         //! Set all elements from the value type v
@@ -246,20 +246,20 @@ namespace sm
                 // convert s.substr (a, b-a) to type S and insert into *this[i++]
                 std::string sub = s.substr (a, b-a);
                 if (sub.empty()) {
-                    this->data[i++] = S{0};
+                    (*this)[i++] = S{0};
                 } else {
                     if constexpr (std::is_same_v<std::decay_t<S>, float>) {
-                        this->data[i++] = std::stof (s.substr (a, b - a));
+                        (*this)[i++] = std::stof (s.substr (a, b - a));
                     } else if constexpr (std::is_same_v<std::decay_t<S>, double>) {
-                        this->data[i++] = std::stod (s.substr (a, b - a));
+                        (*this)[i++] = std::stod (s.substr (a, b - a));
                     } else if constexpr (std::is_same_v<std::decay_t<S>, std::int32_t>) {
-                        this->data[i++] = std::stol (s.substr (a, b - a));
+                        (*this)[i++] = std::stol (s.substr (a, b - a));
                     } else if constexpr (std::is_same_v<std::decay_t<S>, std::int64_t>) {
-                        this->data[i++] = std::stoll (s.substr (a, b - a));
+                        (*this)[i++] = std::stoll (s.substr (a, b - a));
                     } else if constexpr (std::is_same_v<std::decay_t<S>, std::uint32_t>) {
-                        this->data[i++] = std::stoul (s.substr (a, b - a));
+                        (*this)[i++] = std::stoul (s.substr (a, b - a));
                     } else if constexpr (std::is_same_v<std::decay_t<S>, std::uint64_t>) {
-                        this->data[i++] = std::stoull (s.substr (a, b - a));
+                        (*this)[i++] = std::stoull (s.substr (a, b - a));
                     } // there's no else
                 }
                 a = b + ssz;
@@ -268,17 +268,17 @@ namespace sm
             if (a < s.size() && i < N) {
                 b = s.size();
                 if constexpr (std::is_same_v<std::decay_t<S>, float>) {
-                    this->data[i++] = std::stof (s.substr (a, b - a));
+                    (*this)[i++] = std::stof (s.substr (a, b - a));
                 } else if constexpr (std::is_same_v<std::decay_t<S>, double>) {
-                    this->data[i++] = std::stod (s.substr (a, b - a));
+                    (*this)[i++] = std::stod (s.substr (a, b - a));
                 } else if constexpr (std::is_same_v<std::decay_t<S>, std::int32_t>) {
-                    this->data[i++] = std::stol (s.substr (a, b - a));
+                    (*this)[i++] = std::stol (s.substr (a, b - a));
                 } else if constexpr (std::is_same_v<std::decay_t<S>, std::int64_t>) {
-                    this->data[i++] = std::stoll (s.substr (a, b - a));
+                    (*this)[i++] = std::stoll (s.substr (a, b - a));
                 } else if constexpr (std::is_same_v<std::decay_t<S>, std::uint32_t>) {
-                    this->data[i++] = std::stoul (s.substr (a, b - a));
+                    (*this)[i++] = std::stoul (s.substr (a, b - a));
                 } else if constexpr (std::is_same_v<std::decay_t<S>, std::uint64_t>) {
-                    this->data[i++] = std::stoull (s.substr (a, b - a));
+                    (*this)[i++] = std::stoull (s.substr (a, b - a));
                 } // there's no else
             }
         }
@@ -296,7 +296,7 @@ namespace sm
         constexpr void linspace (const Sy start, const Sy2 stop) noexcept
         {
             S increment = (static_cast<S>(stop) - static_cast<S>(start)) / (N-1);
-            for (std::size_t i = 0; i < this->size(); ++i) { this->data[i] = start + increment * i; }
+            for (std::size_t i = 0; i < this->size(); ++i) { (*this)[i] = start + increment * i; }
         }
 
         /*!
@@ -312,7 +312,7 @@ namespace sm
             S num = sm::cem::ceil((stop - start) / increment);
             if (num > S{0}) {
                 for (std::size_t i = 0; i < static_cast<std::size_t>(num) && i < N; ++i) {
-                    this->data[i] = start + increment * static_cast<S>(i);
+                    (*this)[i] = start + increment * static_cast<S>(i);
                 }
             } // else vector will now be full of zeros, not quite like Python does it (it returns an
               // empty array with no elements)
@@ -322,7 +322,7 @@ namespace sm
         constexpr vec<S, N-1> less_one_dim () const noexcept
         {
             vec<S, N-1> rtn;
-            for (std::size_t i = 0; i < N-1; ++i) { rtn[i] = this->data[i]; }
+            for (std::size_t i = 0; i < N-1; ++i) { rtn[i] = (*this)[i]; }
             return rtn;
         }
 
@@ -330,7 +330,7 @@ namespace sm
         constexpr vec<S, N+1> plus_one_dim () const noexcept
         {
             vec<S, N+1> rtn;
-            for (std::size_t i = 0; i < N; ++i) { rtn[i] = this->data[i]; }
+            for (std::size_t i = 0; i < N; ++i) { rtn[i] = (*this)[i]; }
             rtn[N] = S{0};
             return rtn;
         }
@@ -339,7 +339,7 @@ namespace sm
         constexpr vec<S, N+1> plus_one_dim (const S val) const noexcept
         {
             vec<S, N+1> rtn;
-            for (std::size_t i = 0; i < N; ++i) { rtn[i] = this->data[i]; }
+            for (std::size_t i = 0; i < N; ++i) { rtn[i] = (*this)[i]; }
             rtn[N] = val;
             return rtn;
         }
@@ -376,7 +376,7 @@ namespace sm
         constexpr vec<S, 2> firstlast() const noexcept
         {
             vec<S, 2> rtn = { S{0}, S{0} };
-            if (N > 0) { rtn = { this->data[0], this->data[N - 1] }; }
+            if (N > 0) { rtn = { (*this)[0], (*this)[N - 1] }; }
             return rtn;
         }
 
@@ -531,11 +531,11 @@ namespace sm
         constexpr void rotate() noexcept
         {
             if constexpr (N>1) {
-                S z_el = this->data[0];
+                S z_el = (*this)[0];
                 for (std::size_t i = 1; i < N; ++i) {
-                    this->data[i-1] = this->data[i];
+                    (*this)[i-1] = (*this)[i];
                 }
-                this->data[N-1] = z_el;
+                (*this)[N-1] = z_el;
             } // else no op
         }
 
@@ -563,9 +563,9 @@ namespace sm
             static_assert ((N%2==0), "N must be even to call sm::vec::rotate_pairs");
             S tmp_el = S{0};
             for (std::size_t i = 0; i < N; i+=2) {
-                tmp_el = this->data[i];
-                this->data[i] = this->data[i+1];
-                this->data[i+1] = tmp_el;
+                tmp_el = (*this)[i];
+                (*this)[i] = (*this)[i+1];
+                (*this)[i+1] = tmp_el;
             }
         }
 
@@ -898,7 +898,7 @@ namespace sm
          */
         constexpr bool all_elements_equal (const S& rhs)
         {
-            for (std::size_t i = 0u; i < N; ++i) { if (this->data[i] != rhs) { return false; } }
+            for (std::size_t i = 0u; i < N; ++i) { if ((*this)[i] != rhs) { return false; } }
             return true;
         }
 
@@ -914,7 +914,7 @@ namespace sm
         template <typename Sy=S, std::size_t Ny = N> requires (Ny == 3)
         constexpr Sy rgb_to_grey() const noexcept
         {
-            const Sy grey = Sy{0.299} * this->data[0] + Sy{0.587} * this->data[1] + Sy{0.114} * this->data[2];
+            const Sy grey = Sy{0.299} * (*this)[0] + Sy{0.587} * (*this)[1] + Sy{0.114} * (*this)[2];
             return grey;
         }
 
@@ -1013,7 +1013,7 @@ namespace sm
         vec<S, N> macc (const Sy1& a, const Sy2& b) const noexcept
         {
             vec<S, N> rtn = {};
-            for (std::size_t i = 0u; i < N; ++i) { rtn[i] = this->data[i] * a + b; }
+            for (std::size_t i = 0u; i < N; ++i) { rtn[i] = (*this)[i] * a + b; }
             return rtn;
         }
 
@@ -1025,7 +1025,7 @@ namespace sm
             vec<S, N> rtn = {};
             if (b.size() != this->size()) { return rtn; } // empty
             for (std::size_t i = 0u; i < this->size(); ++i) {
-                rtn[i] = this->data[i] * a + b[i];
+                rtn[i] = (*this)[i] * a + b[i];
             }
             return rtn;
         }
@@ -1038,7 +1038,7 @@ namespace sm
             vec<S, N> rtn = {};
             if (a.size() != this->size()) { return rtn; } // empty
             for (std::size_t i = 0u; i < this->size(); ++i) {
-                rtn[i] = this->data[i] * a[i] + b;
+                rtn[i] = (*this)[i] * a[i] + b;
             }
             return rtn;
         }
@@ -1051,7 +1051,7 @@ namespace sm
             vec<S, N> rtn = {};
             if (a.size() != this->size()) { return rtn; } // empty
             for (std::size_t i = 0u; i < this->size(); ++i) {
-                rtn[i] = this->data[i] * a[i] + b[i];
+                rtn[i] = (*this)[i] * a[i] + b[i];
             }
             return rtn;
         }
@@ -1285,7 +1285,7 @@ namespace sm
         bool lexical_lessthan_beyond_epsilon (const vec<Sy, N>& rhs, const std::int32_t n_eps = 1) const noexcept
         {
             for (std::size_t i = 0; i < N; ++i) {
-                const Sy _this = this->data[i];
+                const Sy _this = (*this)[i];
                 const Sy _rhs = rhs[i];
                 const Sy eps = std::numeric_limits<Sy>::epsilon() * n_eps;
                 if ((_rhs - _this) > eps) {
@@ -1356,14 +1356,14 @@ namespace sm
         constexpr bool operator!= (const vec<S, N>& rhs) const noexcept
         {
             std::uint32_t ndiff = 0u;
-            for (std::uint32_t i = 0u; i < N && ndiff == 0u; ++i) { ndiff += this->data[i] == rhs[i] ? 0u : 1u; }
+            for (std::uint32_t i = 0u; i < N && ndiff == 0u; ++i) { ndiff += (*this)[i] == rhs[i] ? 0u : 1u; }
             return ndiff > 0u;
         }
 
         constexpr bool operator== (const vec<S, N>& rhs) const noexcept
         {
             std::uint32_t ndiff = 0u;
-            for (std::uint32_t i = 0u; i < N && ndiff == 0u; ++i) { ndiff += this->data[i] == rhs[i] ? 0u : 1u; }
+            for (std::uint32_t i = 0u; i < N && ndiff == 0u; ++i) { ndiff += (*this)[i] == rhs[i] ? 0u : 1u; }
             return ndiff == 0u;
         }
 
@@ -1413,9 +1413,9 @@ namespace sm
         constexpr vec<S, Ny> cross (const vec<Sy, Ny>& v) const noexcept
         {
             vec<S, Ny> vrtn{};
-            vrtn[0] = this->data[1] * v.z() - this->data[2] * v.y();
-            vrtn[1] = this->data[2] * v.x() - this->data[0] * v.z();
-            vrtn[2] = this->data[0] * v.y() - this->data[1] * v.x();
+            vrtn[0] = (*this)[1] * v.z() - (*this)[2] * v.y();
+            vrtn[1] = (*this)[2] * v.x() - (*this)[0] * v.z();
+            vrtn[2] = (*this)[0] * v.y() - (*this)[1] * v.x();
             return vrtn;
         }
 
@@ -1423,7 +1423,7 @@ namespace sm
         template <typename Sy=S, std::size_t Ny = N> requires (Ny == 2)
         constexpr S cross (const vec<Sy, Ny>& w) const noexcept
         {
-            S rtn = this->data[0] * w.y() - this->data[1] * w.x();
+            S rtn = (*this)[0] * w.y() - (*this)[1] * w.x();
             return rtn;
         }
 
@@ -1441,8 +1441,8 @@ namespace sm
             // Assuming *this is cartesian, convert to spherical coordinates.
             S rho = this->length();
             spherical[0] = rho;                                      // rho
-            spherical[1] = sm::cem::atan2 (this->data[1], this->data[0]);  // theta
-            spherical[2] = sm::cem::acos (this->data[2] / rho);         // phi
+            spherical[1] = sm::cem::atan2 ((*this)[1], (*this)[0]);  // theta
+            spherical[2] = sm::cem::acos ((*this)[2] / rho);         // phi
             return spherical;
         }
 
@@ -1457,9 +1457,9 @@ namespace sm
         {
             vec<S, Ny> cartesian = {S{0}};
             // Assuming *this is (maths convention) spherical, convert to cartesian coordinates.
-            const S rho = this->data[0];
-            const S theta = this->data[1];
-            const S phi = this->data[2];
+            const S rho = (*this)[0];
+            const S theta = (*this)[1];
+            const S phi = (*this)[2];
             // Project rho onto the plane
             S rho_proj = rho * sm::cem::sin (phi);
             // x and y come from theta and the rho projection
@@ -1499,7 +1499,7 @@ namespace sm
         template <typename Sy=S, std::size_t Ny = N> requires (Ny == 2)
         constexpr S angle() const noexcept
         {
-            S _angle = sm::cem::atan2 (this->data[1], this->data[0]);
+            S _angle = sm::cem::atan2 ((*this)[1], (*this)[0]);
             return _angle;
         }
 
@@ -1511,8 +1511,8 @@ namespace sm
         constexpr void set_angle (const Sy _ang) noexcept
         {
             S l = this->length();
-            this->data[0] = sm::cem::cos (_ang);
-            this->data[1] = sm::cem::sin (_ang);
+            (*this)[0] = sm::cem::cos (_ang);
+            (*this)[1] = sm::cem::sin (_ang);
             (*this) *= l > S{0} ? l : S{1};
         }
 
