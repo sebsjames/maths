@@ -84,17 +84,25 @@ namespace sm
         // The data itself is held in a member array
         std::array<S, N> arr; // maybe make this arr to be like sm::mat?. Yes especially as data.data exists
 
+        // We need aliases that match those in std::array
+        typedef S value_type;
+        typedef S* pointer;
+        typedef const S* const_pointer;
+        typedef std::array<S, N>::size_type size_type;
+        typedef std::array<S, N>::difference_type difference_type;
+        typedef std::array<S, N>::reference reference;
+        typedef std::array<S, N>::const_reference const_reference;
+        typedef std::array<S, N>::iterator iterator;
+        typedef std::array<S, N>::const_iterator const_iterator;
+        typedef std::array<S, N>::reverse_iterator reverse_iterator;
+        typedef std::array<S, N>::const_reverse_iterator const_reverse_iterator;
+
         // Our vec needs size and empty methods to behave like an std::array
         constexpr std::size_t size() const { return N; }
         constexpr bool empty() const { return N == 0; }
+        constexpr std::size_t max_size() const noexcept { return N; }
 
-        // We need to alias the value type, S as value_type
-        typedef S value_type;
-        typedef std::array<S, N>::size_type size_type;
-
-        // It needs iterators
-        typedef std::array<S, N>::iterator iterator;
-        typedef std::array<S, N>::const_iterator const_iterator;
+        // Our vec needs iterator functions
         constexpr iterator begin() { return this->arr.begin(); }
         constexpr iterator end() { return this->arr.end(); }
         constexpr const_iterator cbegin() const { return this->arr.cbegin(); }
@@ -102,11 +110,14 @@ namespace sm
 
         // It needs some methods that are found in std::array
         S at (const std::size_t idx) const { return this->arr.at (idx); }
-
-        template <typename Sy=S>
-        constexpr void fill (const Sy val) { this->arr.fill (val); }
-
+        template <typename Sy=S> constexpr void fill (const Sy val) { this->arr.fill (val); }
         constexpr void swap (sm::vec<S, N>& other) { this->arr.swap (other.arr); }
+        constexpr const S* data() const noexcept { return this->arr.data(); }
+        constexpr S* data() noexcept { return this->arr.data(); }
+        constexpr const_reference front() const noexcept { return this->arr.front(); }
+        constexpr reference front() noexcept { return this->arr.front(); }
+        constexpr const_reference back() const noexcept { return this->arr.back(); }
+        constexpr reference back() noexcept { return this->arr.back(); }
 
         // It needs an array operator
         //! Access elements of the underlying array (returns ref, so not const)
