@@ -563,9 +563,8 @@ export namespace sm
         {
             if (this->params.size() < 2) { throw std::runtime_error ("scale_impl<0=vector>::inverse_one_linear(): scaling params not set"); }
             T rtn (datum);
-            T _datum (datum); // workaround compiler error
             std::size_t i = 0;
-            for (auto el : _datum) { // for (const auto& el : datum) causes a 'discards const qualifiers' error.
+            for (auto el : datum) {
                 rtn[i++] = el - this->params[1] / this->params[0];
             }
             return rtn;
