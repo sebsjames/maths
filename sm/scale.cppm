@@ -173,7 +173,7 @@ export namespace sm
             } else if (this->do_autoscale == false && !this->ready()) {
                 throw std::runtime_error ("scale_impl_base::transform(): Params are not set and do_autoscale is set false. Can't transform.");
             }
-            typename Container::const_iterator di = data.begin();
+            typename Container::const_iterator di = data.cbegin();
             typename OContainer::iterator oi = output.begin();
             while (di != data.end()) { *oi++ = this->transform_one (*di++); }
         }
@@ -246,7 +246,7 @@ export namespace sm
             if (!this->ready()) {
                 throw std::runtime_error ("scale_impl_base::inverse(): Can't inverse transform; set params of this scale, first");
             }
-            typename Container::const_iterator di = data.begin();
+            typename Container::const_iterator di = data.cbegin();
             typename OContainer::iterator oi = output.begin();
             while (di != data.end()) { *oi++ = this->inverse_one (*di++); }
         }
@@ -549,8 +549,8 @@ export namespace sm
         T_el vec_length (const T& vec) const
         {
             T_el sos = T_el{0};
-            typename T::const_iterator vi = vec.begin();
-            while (vi != vec.end()) {
+            typename T::const_iterator vi = vec.cbegin();
+            while (vi != vec.cend()) {
                 const T_el val = *vi;
                 sos += (val * val);
                 ++vi;
@@ -563,8 +563,9 @@ export namespace sm
         {
             if (this->params.size() < 2) { throw std::runtime_error ("scale_impl<0=vector>::inverse_one_linear(): scaling params not set"); }
             T rtn (datum);
+            T _datum (datum); // workaround compiler error
             std::size_t i = 0;
-            for (auto el : datum) {
+            for (auto el : _datum) { // for (const auto& el : datum) causes a 'discards const qualifiers' error.
                 rtn[i++] = el - this->params[1] / this->params[0];
             }
             return rtn;
