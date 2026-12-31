@@ -170,7 +170,7 @@ int main()
 
     // test matrix times vec<T,4> multiplication  std::array = mat * sm::vec
     sm::vec<std::complex<float>, 4> v4 = {1,0,0,0};
-    std::array<std::complex<float>, 4> r = (mult4 * v4).data;
+    std::array<std::complex<float>, 4> r = (mult4 * v4).arr;
     std::cout << " mult4 * " << v4 << ": (" << r[0] << "," << r[1] << "," << r[2] << "," << r[3] << ")\n";
     if ((std::real(r[0]) == 15.0f && std::real(r[1]) == 17.0f && std::real(r[2]) == 0.0f && std::real(r[3]) == 0.0f) == false) {
         ++rtn;

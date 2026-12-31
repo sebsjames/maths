@@ -62,14 +62,14 @@ int main()
     // Test init from array
     std::array<float, 3> arr = { 2,3,4 };
     sm::vec<float, 3> varr;
-    varr.data = arr;
+    varr.arr = arr;
     std::cout << "sm::vec from array: " << varr << std::endl;
 #endif
 
 #if 1 // copy FROM vec TO std::array was OK, but no longer, so have to copy from vec<>::data to array<>
     // Test init from array
     sm::vec<float, 3> varr2 = { 2, 3, 4 };
-    std::array<float, 3> arr2 = varr2.data; // copy TO std::array by copying data
+    std::array<float, 3> arr2 = varr2.arr; // copy TO std::array by copying data
     std::cout << "std::array copied from sm::vec: ";
     for (auto a : arr2) { std::cout << a << ", "; }
     std::cout << std::endl;

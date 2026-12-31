@@ -82,7 +82,7 @@ namespace sm
     struct vec
     {
         // The data itself is held in a member array
-        std::array<S, N> data; // maybe make this arr to be like sm::mat?
+        std::array<S, N> arr; // maybe make this arr to be like sm::mat?. Yes especially as data.data exists
 
         // Our vec needs size and empty methods to behave like an std::array
         constexpr std::size_t size() const { return N; }
@@ -95,24 +95,24 @@ namespace sm
         // It needs iterators
         typedef std::array<S, N>::iterator iterator;
         typedef std::array<S, N>::const_iterator const_iterator;
-        constexpr iterator begin() { return this->data.begin(); }
-        constexpr iterator end() { return this->data.end(); }
-        constexpr const_iterator cbegin() const { return this->data.cbegin(); }
-        constexpr const_iterator cend() const { return this->data.cend(); }
+        constexpr iterator begin() { return this->arr.begin(); }
+        constexpr iterator end() { return this->arr.end(); }
+        constexpr const_iterator cbegin() const { return this->arr.cbegin(); }
+        constexpr const_iterator cend() const { return this->arr.cend(); }
 
         // It needs some methods that are found in std::array
-        S at (const std::size_t idx) const { return this->data.at (idx); }
+        S at (const std::size_t idx) const { return this->arr.at (idx); }
 
         template <typename Sy=S>
-        constexpr void fill (const Sy val) { this->data.fill (val); }
+        constexpr void fill (const Sy val) { this->arr.fill (val); }
 
-        constexpr void swap (sm::vec<S, N>& other) { this->data.swap (other.data); }
+        constexpr void swap (sm::vec<S, N>& other) { this->arr.swap (other.arr); }
 
         // It needs an array operator
         //! Access elements of the underlying array (returns ref, so not const)
-        constexpr S& operator[] (const std::size_t idx) noexcept { return this->data[idx]; }
+        constexpr S& operator[] (const std::size_t idx) noexcept { return this->arr[idx]; }
         //! Access elements of the underlying array with const promise
-        constexpr S operator[] (const std::size_t idx) const noexcept { return this->data[idx]; }
+        constexpr S operator[] (const std::size_t idx) const noexcept { return this->arr[idx]; }
 
         //! \return the first component of the vector
         template <std::size_t Ny = N> requires (Ny > 0)
@@ -385,7 +385,7 @@ namespace sm
         {
             ss.precision (std::numeric_limits<S>::max_digits10);
             bool first = true;
-            for (auto i : this->data) {
+            for (auto i : this->arr) {
                 if (first) {
                     first = false;
                 } else {
@@ -588,7 +588,7 @@ namespace sm
         void randomize() noexcept
         {
             rand_uniform<S> ru;
-            ru.get (this->data);
+            ru.get (this->arr);
         }
 
         /*!
@@ -601,7 +601,7 @@ namespace sm
         void randomize (S min, S max) noexcept
         {
             rand_uniform<S> ru (min, max);
-            ru.get (this->data);
+            ru.get (this->arr);
         }
 
         /*!
@@ -614,7 +614,7 @@ namespace sm
         void randomize_normal (S _mean, S _sd) noexcept
         {
             rand_normal<S> rn (_mean, _sd);
-            rn.get (this->data);
+            rn.get (this->arr);
         }
 
         /*!
@@ -934,7 +934,7 @@ namespace sm
             if (this->empty()) { return S{0}; }
             Sy _mean = this->mean<Sy>();
             Sy sos_deviations = Sy{0};
-            for (const S val : this->data) {
+            for (const S val : this->arr) {
                 sos_deviations += ((val - _mean) * (val - _mean));
             }
             std::int64_t sz = this->size();
@@ -1537,7 +1537,7 @@ namespace sm
          * Hadamard product - elementwise multiplication. If the vectors are of
          * differing lengths, then an exception is thrown.
          *
-         * \return Hadamard product of left hand size this->data and right hand size (\a v)
+         * \return Hadamard product of left hand size this->arr and right hand size (\a v)
          */
         template<typename Sy=S>
         constexpr vec<S, N> operator* (const vec<Sy, N>& v) const noexcept
@@ -1591,7 +1591,7 @@ namespace sm
          *
          * If the vectors are of differing lengths, then an exception is thrown.
          *
-         * \return elementwise division of left hand size this->data by right hand size (\a v)
+         * \return elementwise division of left hand size this->arr by right hand size (\a v)
          */
         template<typename Sy=S>
         constexpr vec<S, N> operator/ (const vec<Sy, N>& v) const noexcept
