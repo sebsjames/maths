@@ -88,6 +88,9 @@ namespace sm
         constexpr std::size_t size() const { return N; }
         constexpr bool empty() const { return N == 0; }
 
+        // We need to alias the value type, S as value_type
+        typedef S value_type;
+
         // It needs iterators
         typedef std::array<S, N>::iterator iterator;
         typedef std::array<S, N>::const_iterator const_iterator;
