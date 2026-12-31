@@ -158,7 +158,7 @@ export namespace sm
         void set_from (const C& c)
         {
             this->resize (c.size());
-            std::copy (c.cbegin(), c.cend(), this->begin());
+            std::copy (c.begin(), c.end(), this->begin());
         }
 
         //! What if we want to set all elements to something of type S, but S is itself a copyable
