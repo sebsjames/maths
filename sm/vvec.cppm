@@ -61,7 +61,7 @@ export namespace sm
      * This class is better for writing neural networks than sm::vec, whose size
      * has to be set at compile time.
      */
-    template <typename S, typename Al> struct vvec;
+    template <typename S> struct vvec;
 
     /*!
      * Template friendly mechanism to overload the stream operator.
@@ -70,7 +70,7 @@ export namespace sm
      * stream operator overloading. Example adapted from
      * https://stackoverflow.com/questions/4660123
      */
-    template <typename S, typename Al> std::ostream& operator<< (std::ostream&, const vvec<S, Al>&);
+    template <typename S> std::ostream& operator<< (std::ostream&, const vvec<S>&);
 
     /*
      * Enums used as vvec template/function options. These are accessed as vvec<S>::wrapdata etc.
@@ -87,11 +87,82 @@ export namespace sm
         enum class endpoint { no, yes };
     }
 
-    template <typename S=float, typename Al=std::allocator<S>>
-    struct vvec : public std::vector<S, Al>
+    template <typename S=float>
+    struct vvec
     {
-        //! We inherit std::vector's constructors like this:
-        using std::vector<S, Al>::vector;
+        // The data itself is held in a member std::vector
+        std::vector<S> arr = {};
+
+        // We need aliases that match those in std::vector
+        typedef S value_type;
+        typedef std::vector<S>::allocator_type allocator_type;
+        //typedef allocator_type::pointer pointer;
+        //typedef allocator_type::const_pointer const_pointer;
+        typedef std::vector<S>::size_type size_type;
+        typedef std::vector<S>::difference_type difference_type;
+        typedef std::vector<S>::reference reference;
+        typedef std::vector<S>::const_reference const_reference;
+        typedef std::vector<S>::iterator iterator;
+        typedef std::vector<S>::const_iterator const_iterator;
+        typedef std::vector<S>::reverse_iterator reverse_iterator;
+        typedef std::vector<S>::const_reverse_iterator const_reverse_iterator;
+
+        // Our vvec needs size and empty methods to behave like an std::array
+        std::size_t size() const { return this->arr.size(); }
+        bool empty() const { return this->arr.empty(); }
+        std::size_t max_size() const noexcept { return this->arr.max_size(); }
+        void reserve (size_type sz) { this->arr.reserve (sz); }
+        size_type capacity() const { return this->arr.capacity(); }
+
+        // Our vec needs iterator functions
+        iterator begin() { return this->arr.begin(); }
+        const_iterator begin() const { return this->arr.cbegin(); }
+        const_iterator cbegin() const { return this->arr.cbegin(); }
+
+        iterator end() { return this->arr.end(); }
+        const_iterator end() const { return this->arr.cend(); }
+        const_iterator cend() const { return this->arr.cend(); }
+
+        // It needs some methods that are found in std::array
+        S at (const std::size_t idx) const { return this->arr.at (idx); }
+        template <typename Sy=S> void fill (const Sy val) { this->arr.fill (val); }
+        void swap (sm::vvec<S>& other) { this->arr.swap (other.arr); }
+        void resize (size_type sz) { this->arr.resize (sz); }
+        void resize (size_type sz, const S& val) { this->arr.resize (sz, val); }
+
+        constexpr iterator insert (const_iterator pos, const S& val) { this->arr.insert (pos, val); }
+        constexpr iterator insert (const_iterator pos, const S&& val) { this->arr.insert (pos, val); }
+        constexpr iterator insert (const_iterator pos, size_type count, const S& val) { this->arr.insert (pos, count, val); }
+
+        template<class InputIt>
+        constexpr iterator insert (const_iterator pos, InputIt first, InputIt last)
+        {
+            this->arr.insert (pos, first, last);
+        }
+
+        constexpr iterator insert (const_iterator pos, std::initializer_list<S> ilist) { this->arr.insert (pos, ilist); }
+        constexpr iterator erase (const_iterator pos) { this->arr.erase (pos); }
+        constexpr iterator erase (const_iterator first, const_iterator last) { this->arr.erase (first, last); }
+
+        constexpr void push_back (const S& val) { this->arr.push_back (val); }
+        constexpr void push_back (S&& val) { this->arr.push_back (val); }
+
+        constexpr void pop_back() { this->arr.pop_back(); }
+
+        constexpr void clear() { this->arr.clear(); }
+
+        const S* data() const noexcept { return this->arr.data(); }
+        S* data() noexcept { return this->arr.data(); }
+        const_reference front() const noexcept { return this->arr.front(); }
+        reference front() noexcept { return this->arr.front(); }
+        const_reference back() const noexcept { return this->arr.back(); }
+        reference back() noexcept { return this->arr.back(); }
+
+        // It needs an array operator
+        //! Access elements of the underlying array (returns ref, so not const)
+        S& operator[] (const size_type idx) noexcept { return this->arr[idx]; }
+        //! Access elements of the underlying array with const promise
+        S operator[] (const size_type idx) const noexcept { return this->arr[idx]; }
 
         //! Used in functions for which wrapping is important
         using wrapdata = sm::vvec_enums::wrapdata;
@@ -2161,9 +2232,9 @@ export namespace sm
          * and I'm unlikely to need anything other than the plain old 3D cross product.
          */
         template<typename Sy=S>
-        vvec<S, Al> cross (const vvec<Sy>& v) const
+        vvec<S> cross (const vvec<Sy>& v) const
         {
-            vvec<S, Al> vrtn;
+            vvec<S> vrtn;
             if (this->size() == 3 && v.size() == 3) {
                 vrtn.resize(3);
                 vrtn[0] = (*this)[1] * v.z() - (*this)[2] * v.y();
@@ -2200,12 +2271,12 @@ export namespace sm
          * \return Hadamard product of left hand size (*this) and right hand size (\a v)
          */
         template<typename Sy=S>
-        vvec<S, Al> operator* (const vvec<Sy>& v) const
+        vvec<S> operator* (const vvec<Sy>& v) const
         {
             if (v.size() != this->size()) {
                 throw std::runtime_error ("vvec::operator*: Hadamard product is defined here for vectors of same dimensionality only");
             }
-            vvec<S, Al> rtn(this->size(), S{0});
+            vvec<S> rtn(this->size(), S{0});
             auto vi = v.begin();
             // Visual Studio may complain about there being no static_cast<S> of (*vi++), here
             auto mult_by_s = [vi](S lhs) mutable -> S { return lhs * (*vi++); };
@@ -2265,12 +2336,12 @@ export namespace sm
          * \return Hadamard division of left hand size (*this) by right hand size (\a v)
          */
         template<typename Sy=S>
-        vvec<S, Al> operator/ (const vvec<Sy>& v) const
+        vvec<S> operator/ (const vvec<Sy>& v) const
         {
             if (v.size() != this->size()) {
                 throw std::runtime_error ("vvec::operator/: Hadamard division is defined here for vectors of same dimensionality only");
             }
-            vvec<S, Al> rtn(this->size(), S{0});
+            vvec<S> rtn(this->size(), S{0});
             auto vi = v.begin();
             auto div_by_s = [vi](S lhs) mutable -> S { return lhs / (*vi++); };
             std::transform (this->begin(), this->end(), rtn.begin(), div_by_s);
@@ -2448,7 +2519,7 @@ export namespace sm
     };
 
     template <typename S=float, typename Al=std::allocator<S>>
-    std::ostream& operator<< (std::ostream& os, const vvec<S, Al>& v)
+    std::ostream& operator<< (std::ostream& os, const vvec<S>& v)
     {
         os << v.str();
         return os;
